@@ -409,6 +409,21 @@ details.lesson > summary::-webkit-details-marker { display: none; }
 .nv-sw.on { background: var(--jue); }
 .nv-sw.on::after { transform: translateX(20px); background: #fff; }
 
+/* ── TÉCNICA ── */
+.mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 14px; padding: 3px; background: var(--s1); border: 1px solid var(--border); border-radius: 11px; }
+.mode-btn { min-height: 36px; border-radius: 8px; border: none; background: transparent; color: var(--muted2); font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: .05em; cursor: pointer; }
+.mode-btn.on.mov { background: var(--mov); color: #111; }
+.mode-btn.on.tec { background: var(--mie); color: #111; }
+.seg-row.tec .seg.active { background: var(--mie); border-color: var(--mie); color: #111; }
+.tec-key { background: #47c9ff22; border: 1px solid #47c9ff66; color: var(--mie); }
+.tec-banner { background: rgba(71,201,255,0.07); border: 1px solid rgba(71,201,255,0.25); color: #a8e4ff; }
+.tec-banner b { color: var(--mie); }
+.tec-cue { margin: 8px 0; padding: 13px 16px; border-radius: 14px; border: 1px solid rgba(71,201,255,.3); background: var(--s1); }
+.tec-cue-t { font-size: 15px; line-height: 1.5; margin-top: 6px; color: #ddd; }
+.tec-cue-t b { color: var(--text); }
+.tec-inline { cursor: pointer; }
+.yt-link { display: inline-flex; align-items: center; margin-top: 10px; min-height: 34px; padding: 0 12px; border-radius: 8px; background: rgba(255,69,96,.1); border: 1px solid rgba(255,69,96,.35); color: #ff8a9c; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-decoration: none; }
+
 /* ── TIMER BAR ── */
 .tbar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(9,9,9,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid var(--border); padding-top: 8px; padding-left: max(18px, var(--sil)); padding-right: max(18px, var(--sir)); padding-bottom: max(10px, calc(var(--sib) + 2px)); z-index: 100; }
 .tbar-inner { display: flex; gap: 6px; align-items: center; }
@@ -953,6 +968,7 @@ function renderPage() {
         <div class="today-val">${val}</div>
         <div class="today-meta">${metaLine}</div>
         ${nowRow ? `<div class="today-note">${nowRow.nota}</div>` : ''}
+        ${live ? `<div class="today-note tec-inline" onclick="switchView('mov'); setMovMode('tec')">🎯 <b>Foco técnico:</b> ${tecCueForWeek(wkNow).replace(/<\/?b>/g,'')}</div>` : ''}
       </div>`;
   } else {
     todayHTML = `<div class="today" style="border-color:${col}44;background:${col}0d">
@@ -1872,8 +1888,159 @@ const MOV_DAYS = [
         { nm:'Paseo', dur:'20-30 min', sets:'—', note:'Opcional, a ritmo de charla. Mueve sangre sin cansar.' } ] },
     ] },
 ];
+// ══════════════════════════════════════════════════════════════ TÉCNICA — sesión aparte de 10-12'
+// No va pegada a la carrera (a las 6:00 no hay tiempo): martes y jueves, a la hora que quieras,
+// en un pasillo, portal o parque con 10-15 m. Tres niveles que avanzan con el plan:
+// aprender los gestos → coordinarlos → automatizarlos a ritmo.
+const ytSearch = q => `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}`;
+const TEC_LEVELS = [
+  { id:1, ws:1, we:6, name:'Nivel 1', sub:'Aprender los gestos', total:'10\'', cad:165,
+    intro:'Movimientos lentos y conscientes. Aquí no se suda: se aprende dónde va el pie, cómo se respira y cómo se mueven los brazos.',
+    blocks:[
+      { emoji:'🫁', title:'Respiración', duration:'3 min', exs:[
+        { nm:'Respiración diafragmática tumbado', dur:'1\'', sets:'—', key:true, yt:'respiración diafragmática corredores',
+          note:'Boca arriba, una mano en el pecho y otra en la tripa. Al inspirar solo sube la de la tripa. Inspira 3-4" por la nariz y suelta 5-6" por la boca. Es la base: el diafragma es tu músculo de respirar, y al correr se cansa como cualquier otro.' },
+        { nm:'Respiración rítmica 3:2 andando', dur:'2\'', sets:'—', key:true, yt:'respiración 3:2 correr',
+          note:'Andando a paso vivo: <b>inspiras durante 3 pasos y espiras durante 2</b>. Como el ciclo es impar, cada espiración cae en un pie distinto: el impacto se reparte entre los dos lados y ayuda a evitar el flato. Si te lías, 2:2 también vale.' } ] },
+      { emoji:'👣', title:'Cadencia', duration:'3 min', exs:[
+        { nm:'Trote en el sitio con metrónomo a 165', dur:'30"', sets:'×3', key:true, yt:'cadencia correr metrónomo',
+          note:'Pon una app de metrónomo gratuita a <b>165</b> (o una canción a 165 BPM): <b>un apoyo por cada clic</b>. Pasos cortos, apoyando la parte media del pie, sin hacer ruido. Descansa 30" entre series. Hoy vas a 160: 165 es solo un 3% más, lo justo para que el cuerpo lo asimile.' } ] },
+      { emoji:'🦵', title:'Zancada', duration:'3 min', exs:[
+        { nm:'Marcha A (rodilla alta andando)', dur:'10 m', sets:'×2', key:true, yt:'marcha A técnica de carrera',
+          note:'Andando: subes la rodilla hasta la altura de la cadera, con la punta del pie hacia arriba, y la bajas <b>debajo de la cadera</b>, no por delante. Brazo contrario a la rodilla. Lento y alto. Es el gesto base del skipping.' },
+        { nm:'Wall drill (inclinado en la pared)', dur:'6/pierna', sets:'×2', yt:'wall drill running',
+          note:'Manos en la pared y cuerpo recto inclinado unos 45° desde los tobillos. Subes una rodilla y la apoyas de nuevo en el suelo justo bajo la cadera. Enseña dónde debe caer el pie y cómo se inclina el cuerpo entero, no solo la cintura.' },
+        { nm:'Equilibrio a una pierna', dur:'30"/pierna', sets:'×2', key:true, yt:'equilibrio una pierna corredores',
+          note:'Descalzo, rodilla un poco flexionada, cadera nivelada (que no caiga hacia un lado). Al correr toda la zancada ocurre sobre una sola pierna: un tobillo y un glúteo medio estables = menos lesiones de rodilla y Aquiles.' } ] },
+      { emoji:'💪', title:'Brazos', duration:'1 min', exs:[
+        { nm:'Braceo sentado', dur:'20"', sets:'×2', yt:'braceo técnica de carrera',
+          note:'Sentado en el suelo con las piernas estiradas. Codos a 90°, manos sueltas, que van de la cadera a la altura del pecho. Hombros abajo y sin cruzar las manos por delante del cuerpo. Si los brazos van bien, no rebotas ni giras el tronco.' } ] },
+    ] },
+  { id:2, ws:7, we:14, name:'Nivel 2', sub:'Coordinar', total:'11\'', cad:170,
+    intro:'Los mismos gestos, ahora con un poco de ritmo. Coincide con la llegada del fartlek y el tempo: la respiración 2:1 es la que usarás en esos bloques.',
+    blocks:[
+      { emoji:'🫁', title:'Respiración', duration:'2 min', exs:[
+        { nm:'Respiración rítmica trotando: 3:2 → 2:1', dur:'1\' + 30"', sets:'—', key:true, yt:'respiración rítmica correr 2:1',
+          note:'Trote muy suave en un pasillo o parque. 1 minuto en <b>3:2</b> (el de la Z2) y 30" en <b>2:1</b> (inspiras 2 pasos, espiras 1): es el patrón para Z3-Z4. Si en 3:2 no te llega el aire, el ritmo es demasiado alto para ser Z2.' } ] },
+      { emoji:'👣', title:'Cadencia', duration:'3 min', exs:[
+        { nm:'Trote en el sitio con metrónomo a 170', dur:'30"', sets:'×3', key:true, yt:'cadencia correr metrónomo',
+          note:'Igual que en el nivel 1, ahora a <b>170</b>. Pasos más cortos, nunca más largos. Descansa 30".' },
+        { nm:'Pies rápidos', dur:'10"', sets:'×3', yt:'fast feet drill running',
+          note:'En el sitio, pasitos lo más rápidos que puedas con un recorrido mínimo, como si el suelo quemara. Despierta la conexión entre cerebro y pies, que es lo que limita la cadencia.' } ] },
+      { emoji:'🦵', title:'Zancada', duration:'5 min', exs:[
+        { nm:'Skipping A', dur:'15 m', sets:'×2', key:true, yt:'skipping A técnica de carrera',
+          note:'La marcha A con un saltito: rodilla a la cadera, pie bajo la cadera, brazos coordinados. Avanzas poco: lo que cuenta es la frecuencia, no la distancia. Vuelve andando.' },
+        { nm:'Skipping bajo', dur:'15 m', sets:'×2', yt:'skipping bajo técnica de carrera',
+          note:'Pasos muy cortos y rápidos con las rodillas poco elevadas, apoyando la parte delantera del pie. Trabaja tobillos y frecuencia.' },
+        { nm:'Talón-glúteo', dur:'15 m', sets:'×2', yt:'talón glúteo técnica de carrera',
+          note:'Trotas llevando el talón hacia el glúteo, con la rodilla apuntando al suelo. Enseña a recoger la pierna rápido tras el apoyo.' },
+        { nm:'Equilibrio a una pierna con ojos cerrados', dur:'20"/pierna', sets:'×2', yt:'equilibrio ojos cerrados propiocepción tobillo',
+          note:'Como en el nivel 1, pero con los ojos cerrados. El tobillo trabaja mucho más. Si pierdes el equilibrio, abre los ojos y sigue.' } ] },
+      { emoji:'💪', title:'Brazos', duration:'1 min', exs:[
+        { nm:'Braceo de pie con metrónomo', dur:'20"', sets:'×2', yt:'braceo técnica de carrera',
+          note:'De pie, ligeramente inclinado hacia delante, braceas al ritmo del metrónomo a 170: los brazos marcan el ritmo de las piernas. Codos atrás, manos sueltas.' } ] },
+    ] },
+  { id:3, ws:15, we:23, name:'Nivel 3', sub:'Automatizar a ritmo', total:'11\'', cad:172,
+    intro:'Fase específica: la técnica tiene que aguantar a ritmo 15K y con las piernas cansadas. Menos volumen de ejercicios, más calidad. En el afinado, haz solo los marcados CLAVE.',
+    blocks:[
+      { emoji:'🫁', title:'Respiración', duration:'2 min', exs:[
+        { nm:'Cambios de patrón trotando', dur:'2\'', sets:'—', key:true, yt:'respiración rítmica correr cambio de ritmo',
+          note:'Trote: 30" en 3:2 → 30" acelerando en 2:1 → 30" volviendo a 3:2 → 30" en 2:1. Ensaya lo que pasa en la carrera: subir el ritmo sin que la respiración se descontrole.' } ] },
+      { emoji:'👣', title:'Cadencia', duration:'2 min', exs:[
+        { nm:'Trote en el sitio con metrónomo a 172-175', dur:'30"', sets:'×3', key:true, yt:'cadencia correr metrónomo',
+          note:'Tu cadencia de carrera: a ritmo 15K suele salir más alta que en Z2. Si 175 te obliga a "pisar en el sitio", quédate en 172.' } ] },
+      { emoji:'🦵', title:'Zancada', duration:'5 min', exs:[
+        { nm:'Skipping B', dur:'15 m', sets:'×2', key:true, yt:'skipping B técnica de carrera',
+          note:'Como el skipping A, pero al bajar estiras la pierna hacia delante y "rascas" el suelo hacia atrás, aterrizando bajo la cadera. Es el gesto completo de la zancada, a cámara lenta.' },
+        { nm:'Carioca', dur:'15 m/lado', sets:'×1', yt:'carioca ejercicio técnica de carrera',
+          note:'Desplazamiento lateral cruzando una pierna por delante y por detrás de la otra, con la cadera girando y los hombros mirando al frente. Coordinación y movilidad de cadera.' },
+        { nm:'Caída hacia delante + arranque', dur:'10 m', sets:'×3', key:true, yt:'falling drill running lean',
+          note:'De pie y recto, te dejas caer hacia delante <b>desde los tobillos</b>, con el cuerpo en bloque, y justo antes de perder el equilibrio arrancas a trotar 10 m. Esa es la inclinación correcta al correr: el cuerpo entero, no la cintura.' } ] },
+      { emoji:'💪', title:'Brazos', duration:'1 min', exs:[
+        { nm:'Braceo sentado rápido', dur:'15"', sets:'×2', yt:'braceo técnica de carrera',
+          note:'Como en el nivel 1, pero rápido y sin perder la forma: es lo que harás en los últimos km cuando las piernas ya no quieran.' } ] },
+    ] },
+];
+// Un foco técnico por semana para pensar durante el rodaje: no cuesta ni un minuto más.
+const TEC_CUES = [
+  '<b>Pasos silenciosos.</b> Si se te oye aterrizar, el paso es demasiado largo: acórtalo hasta que suene suave.',
+  '<b>El pie cae bajo la cadera</b>, no por delante. Imagina que corres sobre una cinta que se mueve debajo de ti.',
+  '<b>Corre alto:</b> como si un hilo tirara de tu cabeza hacia arriba. Cadera alta, sin "sentarte".',
+  '<b>Respira 3:2</b> los primeros 10 minutos: inspira en 3 pasos, espira en 2. Si no puedes, vas demasiado rápido para ser Z2.',
+  '<b>Codos atrás, manos sueltas</b>: como si llevaras una patata frita entre el pulgar y el índice sin romperla.',
+  '<b>Cadencia de tu nivel</b> los 5 primeros minutos: metrónomo o una lista de música a ese BPM, y sigues el ritmo.',
+  '<b>Hombros abajo:</b> cada 5 minutos, sacúdelos y suéltalos. La tensión de hombros sube el pulso.',
+  '<b>Inclínate desde los tobillos</b>, no desde la cintura: todo el cuerpo en bloque, un pelín hacia delante.',
+];
+const tecLevelForWeek = wk => TEC_LEVELS.find(l => wk >= l.ws && wk <= l.we) || (wk < 1 ? TEC_LEVELS[0] : TEC_LEVELS[2]);
+const tecCueForWeek = wk => TEC_CUES[mod(wk - 1, TEC_CUES.length)];
+let movMode = 'mov';
+let curTecLvl = tecLevelForWeek(planWeekNow());
+function setMovMode(m) { movMode = m; renderMov(); window.scrollTo({top:0,behavior:'instant'}); }
+function selTecLvl(id) { curTecLvl = TEC_LEVELS.find(l => l.id === id); renderMov(); window.scrollTo({top:0,behavior:'instant'}); }
+function movModeHTML() {
+  return `<div class="mode-row">
+    <button class="mode-btn ${movMode==='mov'?'on mov':''}" onclick="setMovMode('mov')">🧘 Movilidad</button>
+    <button class="mode-btn ${movMode==='tec'?'on tec':''}" onclick="setMovMode('tec')">🦶 Técnica</button>
+  </div>`;
+}
+function renderTec() {
+  const L = curTecLvl, wk = planWeekNow(), nowL = tecLevelForWeek(wk);
+  const wd = new Date().getDay(), isTecDay = wd === 2 || wd === 4;
+  const lvlTabs = TEC_LEVELS.map(l => `<button class="seg ${l.id===L.id?'active':''} ${l.id===nowL.id?'istoday':''}" onclick="selTecLvl(${l.id})">${l.name.toUpperCase()} · S${l.ws}-${l.we}</button>`).join('');
+  const blocksHTML = L.blocks.map(bl => `<div class="dz-group"><div class="dz-group-lbl">${bl.emoji} ${bl.title} · ${bl.duration}</div>${bl.exs.map(ex => `
+      <details class="ex mov-ex-card">
+        <summary>
+          <div class="ex-bar" style="background:var(--mie)"></div>
+          <div class="ex-r1" style="margin-bottom:7px"><div class="ex-nm" style="font-size:14px">${ex.nm}</div>${ex.key?'<span class="chip tec-key">CLAVE</span>':''}</div>
+          <div class="ex-chips mov-ex-chips"><span class="chip">${ex.dur}</span>${ex.sets!=='—'?`<span class="chip">${ex.sets}</span>`:''}<span class="ex-more">CÓMO</span></div>
+        </summary>
+        <div class="ex-note">${ex.note}</div>
+        <a class="yt-link" href="${ytSearch(ex.yt)}" target="_blank" rel="noopener">▶ Ver cómo se hace en YouTube</a>
+      </details>`).join('')}</div>`).join('');
+  const keys = L.blocks.flatMap(b => b.exs).filter(e => e.key).length;
+  document.getElementById('mov-page').innerHTML = `
+    ${movModeHTML()}
+    <div class="hero">
+      <div class="hero-eyebrow">${L.name} · ${L.sub}</div>
+      <div class="hero-title" id="mov-hero-title" style="color:var(--mie)">TÉCNICA</div>
+    </div>
+    <div class="seg-row tec">${lvlTabs}</div>
+    <div class="today" style="border-color:#47c9ff44;background:#47c9ff0d">
+      <div class="today-lbl" style="color:var(--mie)">${isTecDay ? 'Hoy toca · ' : ''}Martes y jueves · ${L.total}</div>
+      <div class="today-val" style="font-size:17px;line-height:1.25">Respiración · Cadencia ${L.cad} · Zancada · Brazos</div>
+      <div class="today-meta">Aparte de la carrera, a la hora que quieras · 10-15 m de pasillo o parque · con prisa: solo los ${keys} CLAVE</div>
+      <div class="today-note">${L.intro}</div>
+    </div>
+    <div class="banner tec-banner">⏱ <b>Para no sumar tiempo:</b> martes y jueves haz la técnica y, de la movilidad de ese día, solo los ejercicios CLAVE (unos 5 min). En total, unos 15 min.</div>
+    <div class="tec-cue">
+      <div class="today-lbl" style="color:var(--mie)">🎯 Foco técnico del rodaje · semana ${wk}</div>
+      <div class="tec-cue-t">${tecCueForWeek(wk)}</div>
+      <div class="today-meta">Piénsalo durante los rodajes de la semana. No cuesta ni un minuto más.</div>
+    </div>
+    ${blocksHTML}
+    <div class="dz-group">
+      ${dz('🫁 Respirar al correr · guía rápida', `<div class="rules">
+        <p><b>Nariz y boca a la vez.</b> Solo por la nariz no te entra aire suficiente al correr. No es "respirar mal".</p>
+        <p><b>Z2 → 3:2</b> (inspira 3 pasos, espira 2). <b>Z3-Z4 → 2:1.</b> Si en Z2 no puedes mantener el 3:2, el problema es el ritmo, no la respiración.</p>
+        <p><b>Respira con la tripa</b>, no subiendo los hombros: hombros arriba = tensión = más pulso.</p>
+        <p><b>Flato</b> (pinchazo en el costado): baja el ritmo, espira fuerte cuando apoya el pie contrario al lado del dolor y presiona la zona con los dedos. Evita comer o beber mucho justo antes de salir.</p>
+        <p><b>Frío a las 6:00:</b> una braga de cuello sobre la boca los primeros minutos calienta el aire y evita esa tos seca.</p>
+        <p><b>Si jadeas en un rodaje, vas demasiado rápido.</b> El test del habla manda.</p></div>`)}
+      ${dz('👣 Cadencia y zancada · por qué', `<div class="rules">
+        <p><b>Cadencia</b> = pasos por minuto. Tú estás en 160. Subirla un 5-10% con <b>pasos más cortos</b> hace que el pie caiga más cerca de la cadera, frena menos cada apoyo y reduce la carga en rodilla y cadera. Con 85 kg, cada apoyo cuenta.</p>
+        <p><b>Sobrezancada</b>: el pie aterriza muy por delante del cuerpo, con la rodilla estirada y el talón clavado. Es el fallo técnico más típico al empezar, y el remedio no es "cambiar la pisada", sino dar pasos más cortos y frecuentes.</p>
+        <p><b>No persigas 180.</b> Es una cifra de corredores de élite a ritmo de competición. Tu objetivo: 165 → 170 en Z2, sin forzar, y un poco más a ritmo 15K.</p>
+        <p><b>Cómo verla:</b> el Apple Watch muestra la cadencia en el resumen del entreno (Fitness → el entreno → Cadencia). Apúntala en el LOG.</p></div>`)}
+    </div>
+  `;
+  linkGlossary(document.getElementById('mov-page'));
+  requestAnimationFrame(() => fitTitleEl('mov-hero-title'));
+}
+
 let curMovDay = MOV_DAYS[0];
 function renderMov() {
+  if (movMode === 'tec') return renderTec();
   const d = curMovDay;
   const today = ['dom','lun','mar','mie','jue','vie','sab'][new Date().getDay()];
   const tabsHTML = MOV_DAYS.map(md=>`<button class="seg ${md.id===d.id?'active':''} ${md.id===today?'istoday':''}" onclick="selMovDay('${md.id}')">${md.label}</button>`).join('');
@@ -1891,6 +2058,7 @@ function renderMov() {
   }).join('');
   const keys = d.blocks.flatMap(b=>b.exs).filter(e=>e.key).length;
   document.getElementById('mov-page').innerHTML = `
+    ${movModeHTML()}
     <div class="hero">
       <div class="hero-eyebrow">${d.sublabel}</div>
       <div class="hero-title" id="mov-hero-title" style="color:var(--mov)">MOVILIDAD</div>
@@ -1901,6 +2069,7 @@ function renderMov() {
       <div class="today-val" style="font-size:17px;line-height:1.25">${d.focus}</div>
       ${keys ? `<div class="today-meta">Con prisa: solo los ${keys} marcados CLAVE</div>` : ''}
     </div>
+    ${(d.id==='mar'||d.id==='jue') ? `<div class="banner tec-banner" onclick="setMovMode('tec')" style="cursor:pointer">🦶 Hoy también hay <b>Técnica</b> (10-12'). Para no sumar tiempo: técnica + solo los CLAVE de aquí. Toca para verla →</div>` : ''}
     ${blocksHTML}
     <div class="dz-group">${dz('💡 Por qué esta rutina', `<div class="rules"><p>${d.insight}</p></div>`)}</div>
   `;
@@ -1964,6 +2133,14 @@ const GLOSSARY = [
   { k:'skippingbajo', c:'tecnica', t:'Skipping bajo', a:['skipping bajo'], d:'Pasos muy cortos y rápidos con las rodillas poco elevadas. Despierta tobillos y pies.' },
   { k:'talon', c:'tecnica', t:'Talón-glúteo', a:['talón-glúteo','talón al glúteo'], d:'Trotar llevando los talones hacia el glúteo. Activa los isquios.' },
   { k:'pogos', c:'tecnica', t:'Pogos', a:['pogos','pogo'], d:'Saltitos seguidos solo con los tobillos, rodilla casi recta y contacto muy corto con el suelo. Hacen el tobillo más "elástico" y la zancada más económica.', h:'Silenciosos y rápidos, como si el suelo quemara. Si notas el Aquiles, para.' },
+  { k:'resprit', c:'tecnica', t:'Respiración rítmica (3:2 y 2:1)', a:['respiración rítmica','3:2','2:1'], d:'Coordinar la respiración con los pasos. <b>3:2</b> = inspiras durante 3 pasos y espiras durante 2 (Z2). <b>2:1</b> = 2 y 1 (Z3-Z4). Al ser impar, la espiración cae cada vez en un pie distinto.', h:'Practícalo andando en la sesión de Técnica antes de usarlo corriendo.' },
+  { k:'flato', c:'tecnica', t:'Flato', a:['flato'], d:'Pinchazo en el costado al correr. Se calma bajando el ritmo, espirando fuerte cuando apoya el pie contrario al dolor y presionando la zona.' },
+  { k:'sobrezancada', c:'tecnica', t:'Sobrezancada', a:['sobrezancada','overstriding'], d:'Aterrizar con el pie muy por delante del cuerpo y la rodilla estirada. Frena cada paso y carga rodilla y cadera. Se corrige con pasos más cortos y una cadencia algo más alta.' },
+  { k:'metronomo', c:'tecnica', t:'Metrónomo', a:['metrónomo'], d:'App que marca un clic a un ritmo fijo (BPM). Con un apoyo por clic entrenas la cadencia: 165 BPM = 165 pasos por minuto.' },
+  { k:'marchaa', c:'tecnica', t:'Marcha A', a:[], d:'El skipping A andando y a cámara lenta: rodilla a la cadera, punta del pie arriba y apoyo bajo la cadera. El primer ejercicio de técnica que se aprende.' },
+  { k:'walldrill', c:'tecnica', t:'Wall drill', a:['wall drill'], d:'Inclinado unos 45° con las manos en una pared, subes rodillas alternas y apoyas bajo la cadera. Enseña la inclinación y el sitio donde debe caer el pie.' },
+  { k:'carioca', c:'tecnica', t:'Carioca', a:['carioca'], d:'Desplazamiento lateral cruzando una pierna por delante y por detrás de la otra. Coordinación y movilidad de cadera.' },
+  { k:'pies', c:'tecnica', t:'Pies rápidos', a:['pies rápidos'], d:'Pasitos lo más rápidos posible en el sitio, con el mínimo recorrido. Mejoran la frecuencia de paso.' },
   // Gym
   { k:'dobleprog', c:'fuerza', t:'Doble progresión', a:['doble progresión'], d:'Forma de subir carga: con el mismo peso sumas repeticiones hasta el tope del rango en todas las series; entonces subes un poco el peso y vuelves al mínimo.' },
   { k:'aproximacion', c:'fuerza', t:'Serie de aproximación', a:['serie de aproximación'], d:'Una serie ligera (~50% del peso) antes del primer ejercicio para ensayar la técnica. No cuenta como serie de trabajo.' },
@@ -2022,7 +2199,7 @@ const GL_ALIAS = new Map();
 GLOSSARY.forEach(g => g.a.forEach(a => GL_ALIAS.set(a.toLowerCase(), g.k)));
 const GL_RE = new RegExp('(?<![\\p{L}\\p{N}])(' + [...GL_ALIAS.keys()].sort((x,y)=>y.length-x.length)
   .map(a=>a.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|') + ')(?![\\p{L}\\p{N}])', 'giu');
-const GL_SKIP = 'summary,button,.ls-row,.ck-banner,input,textarea,th,.today-lbl,.today-val,.dz-group-lbl,.hero-title,.wod-clk,.wod-rx,.phase-stat b,.sl,.htag,.coll-lbl,.mov-block-title,.gl,.gl-sheet,.guide-list';
+const GL_SKIP = 'summary,button,.yt-link,.tec-inline,.ls-row,.ck-banner,input,textarea,th,.today-lbl,.today-val,.dz-group-lbl,.hero-title,.wod-clk,.wod-rx,.phase-stat b,.sl,.htag,.coll-lbl,.mov-block-title,.gl,.gl-sheet,.guide-list';
 
 // Subraya la primera aparición de cada concepto dentro de `root`.
 function linkGlossary(root) {
