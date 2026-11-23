@@ -346,6 +346,69 @@ details.ex[open] .mov-ex-chips { margin-bottom: 7px; }
 .log-status { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted2); margin-left: auto; white-space: nowrap; }
 .log-status.done { color: var(--lun); }
 
+/* ── CONTROLES ── */
+.cbtn { width: 100%; min-height: 46px; border-radius: 12px; border: none; background: var(--sab); color: #090909; font-family: 'Syne', sans-serif; font-size: 12.5px; font-weight: 800; letter-spacing: .07em; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; }
+.cbtn:active { transform: scale(0.98); opacity: .85; }
+.cbtn.ghost { background: var(--s3); color: var(--text); border: 1px solid var(--border); font-weight: 700; }
+.ck-item { scroll-margin-top: 110px; }
+.ck-ttl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.ck-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; border: 2px solid var(--muted); box-sizing: border-box; }
+.ck-dot.done { background: var(--lun); border-color: var(--lun); }
+.ck-dot.today { background: var(--sab); border-color: var(--sab); box-shadow: 0 0 0 4px rgba(232,255,71,.18); }
+.ck-dot.next { border-color: var(--sab); }
+.ck-dot.miss { border-color: var(--mar); }
+.ck-why { font-size: 12.5px; color: var(--muted2); line-height: 1.55; padding: 8px 0 10px; }
+.ck-item details.dz { background: var(--s2); margin-bottom: 10px; }
+.ck-item details.dz > summary { min-height: 42px; font-size: 12px; }
+.ck-res { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ck-stat { background: var(--s3); border: 1px solid var(--border); border-radius: 9px; padding: 8px 10px; min-width: 0; }
+.ck-stat b { display: block; font-size: 8.5px; font-weight: 700; letter-spacing: .09em; color: var(--muted2); text-transform: uppercase; margin-bottom: 3px; white-space: nowrap; }
+.ck-stat span { font-family: 'DM Mono', monospace; font-size: 14px; }
+.ck-stat .up { color: var(--lun); }
+.ck-stat .down { color: var(--mar); }
+.ck-verdict { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--muted2); }
+.ck-verdict b { color: var(--text); }
+.ck-card { background: var(--s1); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px 4px; margin-bottom: 8px; }
+.ck-card-sub { font-size: 11.5px; color: var(--muted2); margin-top: 4px; }
+.ck-chart { display: flex; gap: 10px; align-items: flex-end; height: 132px; padding-top: 10px; }
+.ck-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 5px; min-width: 0; }
+.ck-bar { width: 100%; max-width: 46px; border-radius: 7px 7px 2px 2px; background: var(--lun); transition: height .3s; }
+.ck-bar.empty { background: transparent; border: 1px dashed var(--muted); }
+.ck-val { font-family: 'DM Mono', monospace; font-size: 11px; }
+.ck-lbl { font-size: 9px; font-weight: 700; letter-spacing: .08em; color: var(--muted2); padding-bottom: 10px; white-space: nowrap; }
+.ck-banner { background: rgba(232,255,71,0.06); border: 1px solid rgba(232,255,71,0.25); color: #e9f59a; cursor: pointer; }
+.ck-banner b { color: var(--sab); }
+.ck-today { margin: 8px 0; padding: 14px 16px; border-radius: 14px; border: 1px solid rgba(232,255,71,.4); background: rgba(232,255,71,.06); }
+.ck-today-t { font-size: 22px; font-weight: 800; letter-spacing: -.01em; margin-top: 4px; }
+.ck-today-why { font-size: 12.5px; color: var(--muted2); line-height: 1.55; margin: 4px 0 6px; }
+.rep-text { min-height: 46dvh; margin-top: 4px; font-family: 'DM Mono', monospace; font-size: 16px; line-height: 1.45; resize: vertical; }
+
+/* ── MODO NOVATO: lección de la semana ── */
+details.lesson { margin: 8px 0; border: 1px solid rgba(185,124,255,.35); background: rgba(185,124,255,.06); border-radius: 14px; overflow: hidden; }
+details.lesson > summary { list-style: none; padding: 12px 14px; cursor: pointer; display: flex; gap: 12px; align-items: center; }
+details.lesson > summary::-webkit-details-marker { display: none; }
+.ls-ico { font-size: 21px; width: 40px; height: 40px; border-radius: 11px; background: rgba(185,124,255,.14); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ls-k { font-size: 9.5px; font-weight: 800; letter-spacing: .13em; color: var(--jue); text-transform: uppercase; }
+.ls-t { font-size: 15px; font-weight: 800; line-height: 1.2; margin-top: 3px; }
+.ls-bd { padding: 2px 16px 14px; }
+.ls-d { font-size: 13.5px; line-height: 1.62; color: #d6d6d6; }
+.ls-d b, .ls-how b { color: var(--text); }
+.ls-how { margin-top: 10px; padding: 10px 12px; background: rgba(0,0,0,.3); border-radius: 10px; font-size: 13px; line-height: 1.55; color: #c8c8c8; }
+.ls-read { margin-top: 10px; min-height: 38px; padding: 0 14px; border-radius: 10px; border: 1px solid rgba(185,124,255,.4); background: transparent; color: var(--jue); font-family: 'Syne', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; cursor: pointer; }
+.ls-read.on { background: var(--jue); color: #111; border-color: var(--jue); }
+.ls-row { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 0; border-bottom: 1px solid var(--border); cursor: pointer; font-size: 13px; }
+.ls-row:last-child { border-bottom: none; }
+.ls-wk { font-family: 'DM Mono', monospace; font-size: 10.5px; color: var(--muted2); min-width: 26px; }
+.ls-row-t { flex: 1; min-width: 0; line-height: 1.35; }
+.ls-ok { color: var(--lun); font-weight: 800; }
+.nv-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding: 12px 14px; background: var(--s1); border: 1px solid var(--border); border-radius: 14px; }
+.nv-t { font-size: 13.5px; font-weight: 800; }
+.nv-s { font-size: 11.5px; color: var(--muted2); line-height: 1.45; margin-top: 2px; }
+.nv-sw { margin-left: auto; flex-shrink: 0; width: 50px; height: 30px; border-radius: 15px; border: none; background: var(--s3); position: relative; cursor: pointer; transition: background .2s; }
+.nv-sw::after { content: ''; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: var(--muted2); transition: transform .2s, background .2s; }
+.nv-sw.on { background: var(--jue); }
+.nv-sw.on::after { transform: translateX(20px); background: #fff; }
+
 /* ── TIMER BAR ── */
 .tbar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(9,9,9,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid var(--border); padding-top: 8px; padding-left: max(18px, var(--sil)); padding-right: max(18px, var(--sir)); padding-bottom: max(10px, calc(var(--sib) + 2px)); z-index: 100; }
 .tbar-inner { display: flex; gap: 6px; align-items: center; }
@@ -393,6 +456,19 @@ body.no-timer .tbar { display: none; }
     <div class="gl-actions">
       <button class="gl-btn" onclick="closeGlossary(); switchView('guia')">Ver toda la guía</button>
       <button class="gl-btn gl-btn-main" onclick="closeGlossary()">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<div class="gl-sheet" id="rep-sheet" onclick="if(event.target===this) closeReport()">
+  <div class="gl-card">
+    <div class="gl-handle"></div>
+    <div class="gl-cat">📤 Reporte para el coach</div>
+    <div class="gl-term">Revisa, añade dudas y pégalo en el chat</div>
+    <textarea id="rep-text" class="log-textarea rep-text"></textarea>
+    <div class="gl-actions">
+      <button class="gl-btn" id="rep-share" onclick="shareReport()">Compartir…</button>
+      <button class="gl-btn gl-btn-main" id="rep-copy" onclick="copyReport()">Copiar</button>
     </div>
   </div>
 </div>
@@ -533,9 +609,9 @@ const PHASES = [
     progression:[
       {wk:'Sem 1-2', ws:1, we:2, lun:'30 min', mie:'30 min', vie:'35 → 40 min', nota:'Arranque. Hoy hiciste 33 min continuos a 8\'49"/km con FC 144: ese es tu techo actual, así que la tirada solo sube 5 min por semana.'},
       {wk:'Sem 3', ws:3, we:3, lun:'35 min', mie:'30 min + 4 rectas', vie:'45 min', nota:'Aparecen las rectas del miércoles: 4×20" alegres pero relajadas al final del rodaje. Técnica y cadencia, no intensidad.'},
-      {wk:'Sem 4 · Descarga', ws:4, we:4, lun:'30 min', mie:'25 min + 4 rectas', vie:'35 min', nota:'Primera descarga (3 semanas de carga, 1 de alivio). Es donde el cuerpo asimila — no la saltes aunque estés bien.'},
+      {wk:'Sem 4 · Descarga', ws:4, we:4, lun:'30 min', mie:'25 min + 4 rectas', vie:'35 min', nota:'Primera descarga (3 semanas de carga, 1 de alivio). Es donde el cuerpo asimila — no la saltes aunque estés bien. 📍 Lunes 7 dic: Check Z2 #1.'},
       {wk:'Sem 5', ws:5, we:5, lun:'35 min', mie:'35 min + 6 rectas', vie:'50 min', nota:'Semana más cargada de la fase: unos 6 km seguidos el viernes.'},
-      {wk:'Sem 6 · Navidad', ws:6, we:6, lun:'30 min', mie:'30 min', vie:'40 min', nota:'Descarga que coincide con las fiestas. Llegas fresco a la Fase 2.'},
+      {wk:'Sem 6 · Navidad', ws:6, we:6, lun:'30 min', mie:'30 min', vie:'40 min', nota:'Descarga que coincide con las fiestas. Llegas fresco a la Fase 2. 📍 Lunes 21 dic: Check Z2 #2.'},
     ],
     days:[
       { id:'lun', tab:'LUN', color:'#6ee7b7', kind:'run',
@@ -584,7 +660,7 @@ const PHASES = [
     volKm:'3 carreras · 2h → 2h30/sem', longKm:'Vie 55 → 75 min', zona:'Z2 + Mié Z3 (146-156)',
     progression:[
       {wk:'Sem 7-9', ws:7, we:9, lun:'35-40 min', mie:'Fartlek 5 → 7×2\' Z3', vie:'55 → 65 min', nota:'Primer trabajo de calidad. Fartlek = cambios de ritmo por sensaciones, recuperando 2\' trotando. Controlado, no a tope.'},
-      {wk:'Sem 10 · Descarga', ws:10, we:10, lun:'30 min', mie:'Fartlek 4×2\' suave', vie:'45 min', nota:'Descarga: baja el volumen ~30%. Asimilar también es entrenar.'},
+      {wk:'Sem 10 · Descarga', ws:10, we:10, lun:'30 min', mie:'Fartlek 4×2\' suave', vie:'45 min', nota:'Descarga: baja el volumen ~30%. Asimilar también es entrenar. 📍 Lunes 18 ene: Check Z2 #3.'},
       {wk:'Sem 11-13', ws:11, we:13, lun:'40 min', mie:'Tempo 2×8\' → 2×12\' Z3', vie:'65 → 75 min', nota:'Tempo = "cómodamente duro": frases cortas sí, conversación no. Recupera 3\' trotando entre bloques. Al final de la fase son 8-9 km seguidos el viernes.'},
       {wk:'Sem 14 · Test', ws:14, we:14, lun:'30 min', mie:'TEST 5K', vie:'50 min', nota:'Test 5K el miércoles: calienta 15\', corre 5 km al máximo sostenible y anota tiempo y FC media. Con eso fijamos tu ritmo objetivo de 15K para la Fase 3.'},
     ],
@@ -939,7 +1015,16 @@ function renderPage() {
       </div>
     </div>
     <div style="border-top:1px solid var(--border)">${progTable}</div>`;
+  const pWs = Math.min(...p.progression.map(r => r.ws)), pWe = Math.max(...p.progression.map(r => r.we));
+  const lesson = live && novatoOn() ? LESSONS.find(l => l.wk === wkNow) : null;
+  const lessonHTML = lesson ? lessonCardHTML(lesson) : '';
   const ctx = [dz(`🗺 ${p.short} · ${p.label.toLowerCase().replace(/^./, c=>c.toUpperCase())}`, phaseBody, { flush: true, meta: live ? `sem ${wkNow}` : '' })];
+  if (novatoOn()) {
+    const pl = LESSONS.filter(l => l.wk >= pWs && l.wk <= pWe);
+    ctx.push(dz('🎓 Lo que aprenderás en esta fase', lessonRowsHTML(pl, live ? wkNow : 0), { meta: `${pl.filter(l => lessonRead(l.wk)).length}/${pl.length}` }));
+  }
+  const phaseChecks = CHECKS.filter(c => c.wk >= pWs && c.wk <= pWe);
+  if (phaseChecks.length) ctx.push(dz('📍 Controles de esta fase', `<div class="rules">${phaseChecks.map(c => `<p><b>${c.title}</b> · sem ${c.wk} · ${fmtDateEs(c.date)}<br>${c.why}</p>`).join('')}</div><button class="cbtn ghost" style="margin-bottom:4px" onclick="switchView('log')">Ver controles en LOG →</button>`, { meta: `${phaseChecks.length}` }));
   if (d.notes) ctx.push(dz(d.notes.label, ciList(d.notes.items, col)));
 
   document.getElementById('page').innerHTML = `
@@ -949,6 +1034,8 @@ function renderPage() {
       <div class="hero-sub">${d.sub}</div>
     </div>
     ${todayHTML}
+    ${live ? checkBannerHTML(d.id, wkNow) : ''}
+    ${lessonHTML}
     <div class="dz-group">${rulesHTML}${warmHTML}</div>
     ${wodHTML}
     ${strHTML}
@@ -1071,6 +1158,7 @@ function renderLog() {
     }).join('');
 
   const doneN = days.filter(d => (cur[d.id]||{}).done).length;
+  const nx = nextCheck();
   document.getElementById('log-page').innerHTML = `
     <div class="hero">
       <div class="hero-eyebrow">${nowPhase.short} · Sem ${planWeekNow()} de 23 · ${wk}</div>
@@ -1080,8 +1168,11 @@ function renderLog() {
       <div class="today-lbl" style="color:var(--muted2)">Esta semana</div>
       <div class="today-val"><span id="log-done-n">${doneN}</span> / ${days.length} sesiones</div>
       <div class="today-meta">Toca un día para apuntar sensación, km, ritmo y FC</div>
+      ${nx ? `<div class="today-note">📍 Próximo control: <b>${nx.title}</b> · ${checkStatus(nx) === 'today' ? 'HOY' : fmtDateEs(nx.date)}</div>` : ''}
+      <button class="cbtn" onclick="openReport()">📤 PASAR REPORTE</button>
     </div>
     <div class="log-week">${dayRows}</div>
+    ${renderChecksGroup()}
     <div class="dz-group">
       ${dz('🌙 Resumen de la semana', `
         <div class="log-sleep-row" style="padding:8px 0">
@@ -1096,7 +1187,9 @@ function renderLog() {
       ${dz('📍 Punto de partida y zonas', `<div class="rules">
         <p>🎯 <b>15K Valencia Abierta al Mar</b> · domingo 25 abril 2027.</p>
         <p><b>16 nov 2026:</b> 3,74 km · 33:02 · 8'49"/km · FC 144 · cadencia 156.</p>
-        <p>Antes: 28 oct 9'09"/km a FC 151 · 24 ago 7'42"/km a FC 158. Más rápido con 7 pulsaciones menos: el aeróbico responde. Próximo test: 5K en la semana 14 (17 feb).</p>
+        <p>Antes: 28 oct 9'09"/km a FC 151 · 24 ago 7'42"/km a FC 158. Más rápido con 7 pulsaciones menos: el aeróbico responde.</p>
+        <p><b>23 nov 2026 · referencia de los checks Z2:</b> 3,30 km · 29:57 · 9'04"/km · FC 143 · cadencia 160 · 0,77 m/latido.</p>
+        <p>📍 Checks Z2: 7 dic · 21 dic · 18 ene → <b>Test 5K 17 feb</b> → tirada clave 26 mar → ensayo general 2 abr.</p>
         <div class="zone-legend" style="padding:8px 0"><span class="zone-chip">Z1 &lt;134</span><span class="zone-chip">Z2 134-145</span><span class="zone-chip">Z3 146-156</span><span class="zone-chip">Z4 157-166</span><span class="zone-chip">Z5 167+</span></div></div>`)}
     </div>
     <div class="dz-group">
@@ -1158,6 +1251,472 @@ function setRootField(wk, field, val) {
   saveLog(log);
 }
 function togSaved(k) { document.getElementById('saved-'+k).classList.toggle('open'); }
+
+// ══════════════════════════════════════════════════════════════ ALMACÉN GENÉRICO
+function lsGet(key, def) {
+  try { const v = localStorage.getItem(key); return v == null ? def : JSON.parse(v); }
+  catch(e) { return _mem[key] ? JSON.parse(_mem[key]) : def; }
+}
+function lsSet(key, val) {
+  const s = JSON.stringify(val);
+  try { localStorage.setItem(key, s); } catch(e) {}
+  _mem[key] = s;
+}
+
+// ══════════════════════════════════════════════════════════════ CONTROLES — dónde se mide el progreso
+// Checks Z2 en las descargas (mismo circuito, 30 min, mismas condiciones) + test 5K + tiradas clave.
+// Comparamos "metros por latido": velocidad en Z2 dividida entre la FC media. Si sube, el motor mejora
+// aunque un día la FC salga algo más alta o más baja.
+const CHECK_KEY = 'mm21k_checks';
+const CHECKS = [
+  { id:'ref', wk:2, day:'lun', date:'2026-11-23', type:'z2', title:'Referencia Z2', short:'23 NOV',
+    pre:{ km:'3,30', tiempo:'29:57', fc:'143', cad:'160', nota:'6:00, en ayunas y de noche. Circuito de la rotonda.' },
+    why:'El punto de partida. Todos los checks Z2 se comparan con este rodaje.' },
+  { id:'z2a', wk:4, day:'lun', date:'2026-12-07', type:'z2', title:'Check Z2 #1', short:'7 DIC',
+    why:'Primera descarga: vienes descansado y es buen momento para medir. Debería verse ya algo de mejora.' },
+  { id:'z2b', wk:6, day:'lun', date:'2026-12-21', type:'z2', title:'Check Z2 #2', short:'21 DIC',
+    why:'Cierre de la Fase 1. Hazlo antes de las cenas fuertes: el alcohol sube la FC al día siguiente.' },
+  { id:'z2c', wk:10, day:'lun', date:'2027-01-18', type:'z2', title:'Check Z2 #3', short:'18 ENE',
+    why:'Con 9 semanas encima y el fartlek ya metido, es donde la mejora aeróbica tiene que notarse.' },
+  { id:'t5k', wk:14, day:'mie', date:'2027-02-17', type:'test', title:'Test 5K', short:'17 FEB',
+    why:'El control más importante: de aquí sale tu ritmo 15K para toda la Fase 3.' },
+  { id:'long', wk:19, day:'vie', date:'2027-03-26', type:'long', title:'Tirada clave 12-13 km', short:'26 MAR',
+    why:'Si sale con los 3 últimos km a ritmo, los 15 km ya están en las piernas.' },
+  { id:'ensayo', wk:20, day:'vie', date:'2027-04-02', type:'ensayo', title:'Ensayo general', short:'2 ABR',
+    why:'Todo como el día de la carrera. Lo que falle aquí aún se puede corregir.' },
+  { id:'race', wk:23, day:'race', date:'2027-04-25', type:'race', title:'15K Valencia', short:'25 ABR',
+    why:'El resultado final de 23 semanas.' },
+];
+const CHECK_PROTO = {
+  z2:[
+    '<b>El mismo circuito</b> que el 23 nov y <b>30 minutos</b> justos (es lo que toca ese lunes de descarga).',
+    'Mismas condiciones: 6:00, en ayunas, mismas zapatillas y el mismo calentamiento andando.',
+    'Por sensaciones, a ritmo de conversación. <b>No persigas el ritmo</b>: el check mide lo que sale solo.',
+    'Al acabar, del resumen del Watch: km, tiempo, FC media y cadencia.',
+  ],
+  test:[
+    '<b>No en ayunas:</b> algo ligero al levantarte (plátano o tostada con miel) y café si lo tomas.',
+    '15\' de trote suave + 3-4 progresiones de 60-80 m.',
+    '<b>Km 1 contenido</b>, km 2-4 constantes y fuertes, el km 5 lo que quede. Salir a tope es el error típico.',
+    'Apunta tiempo, FC media y la FC máxima que veas (sirve para afinar las zonas).',
+  ],
+  long:[
+    'Desayuno y gel como el día de la carrera.',
+    'Z2 hasta los 3 últimos km, que van a ritmo 15K.',
+    'Apunta km, tiempo total y FC media. En la nota: a qué ritmo salieron los 3 últimos km y cómo llegaste.',
+  ],
+  ensayo:[
+    'Todo como el 25 de abril: despertador, desayuno, ropa, zapatillas y gel.',
+    '11 km con el plan de la carrera: los 3 primeros km más lentos y después el ritmo objetivo.',
+    'Apunta km, tiempo y FC. En la nota, qué cambiarías (roces, estómago, ropa).',
+  ],
+  race:[
+    'Apunta tu tiempo oficial, la FC media y cómo fue cada tramo.',
+    'Disfrútalo: el 16 nov corrías 3,74 km.',
+  ],
+};
+const loadChecks = () => lsGet(CHECK_KEY, {});
+function checkData(c) { return Object.assign({}, c.pre || {}, loadChecks()[c.id] || {}); }
+function setCheckField(id, f, v) {
+  const all = loadChecks(), c = CHECKS.find(x => x.id === id);
+  all[id] = Object.assign({}, c.pre || {}, all[id] || {});
+  all[id][f] = v;
+  lsSet(CHECK_KEY, all);
+  refreshCheck(id);
+}
+
+// "3,30" → 3.3 · "29:57", "29'57", "1:52:30" → segundos
+function parseKm(s) { const n = parseFloat(String(s || '').replace(',', '.')); return n > 0 ? n : 0; }
+function parseDur(s) {
+  const p = String(s || '').trim().split(/[^0-9]+/).filter(Boolean).map(Number);
+  if (!p.length) return 0;
+  if (p.length === 1) return p[0] * 60;
+  if (p.length === 2) return p[0] * 60 + p[1];
+  return p[0] * 3600 + p[1] * 60 + p[2];
+}
+function fmtPace(sec) { sec = Math.floor(sec + 1e-6); return `${Math.floor(sec / 60)}'${String(sec % 60).padStart(2, '0')}"`; }
+function fmtDur(sec) {
+  sec = Math.round(sec);
+  const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+  return h ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`;
+}
+const fmtDelta = s => { s = Math.round(Math.abs(s)); return s < 60 ? `${s}"` : fmtPace(s); };
+const fmtNum = (x, d) => x.toFixed(d).replace('.', ',');
+const signed = (x, txt) => (x > 0 ? '+' : x < 0 ? '−' : '±') + txt;
+function todayISO() {
+  const n = new Date();
+  return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+}
+function fmtDateEs(iso, opts) {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', opts || { weekday:'short', day:'numeric', month:'short' });
+}
+
+function checkResult(c) {
+  const d = checkData(c), km = parseKm(d.km), sec = parseDur(d.tiempo);
+  if (!km || !sec) return null;
+  const fc = parseInt(d.fc, 10) || 0, pace = sec / km;
+  return { km, sec, pace, fc, eff: fc ? (km * 1000 / (sec / 60)) / fc : 0 };
+}
+function compareToRef(c) {
+  if (c.type !== 'z2' || c.id === 'ref') return null;
+  const r = checkResult(c), ref = checkResult(CHECKS[0]);
+  if (!r || !ref) return null;
+  const dP = r.pace - ref.pace, dF = r.fc && ref.fc ? r.fc - ref.fc : null;
+  const dE = r.eff && ref.eff ? (r.eff / ref.eff - 1) * 100 : null;
+  return { dP, dF, dE,
+    txt: `${signed(dP, fmtDelta(dP))}/km` + (dF != null ? `, FC ${signed(dF, Math.abs(dF))}` : '') + (dE != null ? `, eficiencia ${signed(dE, fmtNum(Math.abs(dE), 1))}%` : '') };
+}
+// Ritmo 15K = ritmo 5K + 20-30"/km (regla del plan)
+function projection(r) {
+  const p5 = r.sec / r.km, lo = p5 + 20, hi = p5 + 30;
+  return { lo, hi, txt: `${fmtPace(lo)}-${fmtPace(hi)}/km (≈${fmtDur(lo * 15)}-${fmtDur(hi * 15)})` };
+}
+
+function checkStatus(c) {
+  if (checkResult(c)) return 'done';
+  const t = todayISO();
+  return c.date === t ? 'today' : c.date < t ? 'miss' : 'next';
+}
+function checkStatuses() {
+  let marked = false;
+  return Object.fromEntries(CHECKS.map(c => {
+    let st = checkStatus(c);
+    if (st === 'next') { if (marked) st = 'future'; marked = true; }
+    return [c.id, st];
+  }));
+}
+function checkMeta(c, st) {
+  const r = checkResult(c), date = fmtDateEs(c.date, { day:'numeric', month:'short' });
+  if (r) return `${fmtPace(r.pace)} · ✓`;
+  return st === 'today' ? 'HOY' : st === 'miss' ? `${date} · sin datos` : date;
+}
+
+function checkResultHTML(c) {
+  const r = checkResult(c);
+  if (!r) return '<div class="ck-verdict">Rellena km y tiempo y aquí verás tu ritmo, tu eficiencia y la comparación con la referencia.</div>';
+  const stat = (l, v, cls) => `<div class="ck-stat"><b>${l}</b><span class="${cls || ''}">${v}</span></div>`;
+  let html = '<div class="ck-res">' + stat('Ritmo', fmtPace(r.pace)) + stat('FC media', r.fc || '—');
+  if (c.type === 'z2') html += stat('m/latido', r.eff ? fmtNum(r.eff, 2) : '—');
+  else html += stat('Tiempo', fmtDur(r.sec));
+  const cmp = compareToRef(c);
+  if (cmp) {
+    html += stat('Δ ritmo', signed(cmp.dP, fmtDelta(cmp.dP)), cmp.dP < 0 ? 'up' : cmp.dP > 0 ? 'down' : '')
+      + stat('Δ FC', cmp.dF != null ? signed(cmp.dF, Math.abs(cmp.dF)) : '—', cmp.dF < 0 ? 'up' : cmp.dF > 0 ? 'down' : '')
+      + stat('Δ eficiencia', cmp.dE != null ? signed(cmp.dE, fmtNum(Math.abs(cmp.dE), 1) + '%') : '—', cmp.dE > 0 ? 'up' : cmp.dE < 0 ? 'down' : '');
+  }
+  html += '</div>';
+  let verdict = '';
+  if (c.id === 'ref') verdict = `Tu referencia: <b>${r.eff ? fmtNum(r.eff, 2) : '—'} metros por latido</b>. Cada check Z2 se compara con esto.`;
+  else if (cmp && cmp.dE != null) {
+    verdict = cmp.dE >= 3 ? '🟢 <b>Mejora aeróbica:</b> avanzas más metros con cada latido que el 23 nov. El plan está funcionando.'
+      : cmp.dE > -3 ? '🟡 <b>Estable.</b> Normal en las primeras semanas, o si dormiste poco, hacía más frío o había viento.'
+      : '🟠 <b>Por debajo de la referencia.</b> Un día malo no es una tendencia: revisa sueño, cena y frío. Si se repite en el próximo check, lo hablamos.';
+    if (cmp.dF != null && Math.abs(cmp.dF) > 5) verdict += ' La FC ha cambiado más de 5 lpm: fíjate más en los metros por latido que en el ritmo.';
+  } else if (c.type === 'test') {
+    const pr = projection(r);
+    verdict = `🎯 <b>Ritmo 15K: ${fmtPace(pr.lo)}-${fmtPace(pr.hi)}/km</b> → unos ${fmtDur(pr.lo * 15)}-${fmtDur(pr.hi * 15)} en meta. Pásame el reporte y lo fijamos para la Fase 3.`;
+  } else if (c.type === 'race') verdict = `🏁 <b>${fmtDur(r.sec)}</b> a ${fmtPace(r.pace)}/km. El 16 nov corrías 3,74 km.`;
+  return html + (verdict ? `<div class="ck-verdict">${verdict}</div>` : '');
+}
+
+function checkBodyHTML(c) {
+  const d = checkData(c);
+  const esc = v => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  const inp = (f, l, ph, mode) => `<div class="log-input-lbl">${l}</div><input class="log-input" type="text" inputmode="${mode || 'text'}" placeholder="${ph}" value="${esc(d[f])}" oninput="setCheckField('${c.id}','${f}',this.value)">`;
+  const extra = (c.type === 'test' || c.type === 'race') ? inp('fcmax', 'FC máx', '178', 'numeric') : inp('cad', 'Cad.', '160', 'numeric');
+  return `
+    <div class="ck-why">${c.why}</div>
+    ${dz('📋 Cómo hacerlo', `<div class="rules">${CHECK_PROTO[c.type].map(p => `<p>${p}</p>`).join('')}</div>`, { open: checkStatus(c) === 'today' })}
+    <div class="log-inputs">
+      <div class="log-input-row">${inp('km', 'Km', '3,30', 'decimal')}${inp('tiempo', 'Tiempo', '29:57')}</div>
+      <div class="log-input-row">${inp('fc', 'FC', '143', 'numeric')}${extra}</div>
+      <div class="log-input-row"><div class="log-input-lbl">Nota</div><textarea class="log-textarea" placeholder="Cómo fue, frío, sueño, molestias…" oninput="setCheckField('${c.id}','nota',this.value)">${esc(d.nota)}</textarea></div>
+    </div>
+    <div id="ckres-${c.id}">${checkResultHTML(c)}</div>
+    <button class="cbtn ghost" onclick="openReport('${c.id}')">📤 Pasar reporte de este control</button>`;
+}
+
+// Barras de eficiencia de los checks Z2: lo más visual para ver si el motor crece.
+function checkChartHTML() {
+  const z = CHECKS.filter(c => c.type === 'z2'), rs = z.map(checkResult);
+  const vals = rs.filter(r => r && r.eff).map(r => r.eff);
+  const lo = vals.length ? Math.min(...vals) * 0.97 : 0, hi = vals.length ? Math.max(...vals) : 1;
+  return z.map((c, i) => {
+    const r = rs[i];
+    if (!r || !r.eff) return `<div class="ck-col"><div class="ck-val" style="color:var(--muted)">—</div><div class="ck-bar empty" style="height:28px"></div><div class="ck-lbl">${c.short}</div></div>`;
+    const h = hi > lo ? Math.round(24 + 56 * (r.eff - lo) / (hi - lo)) : 52;
+    return `<div class="ck-col"><div class="ck-val">${fmtNum(r.eff, 2)}</div><div class="ck-bar" style="height:${h}px;${c.id === 'ref' ? 'background:var(--muted2)' : ''}"></div><div class="ck-lbl">${c.short}</div></div>`;
+  }).join('');
+}
+
+function renderChecksGroup() {
+  const sts = checkStatuses();
+  const done = CHECKS.filter(c => sts[c.id] === 'done').length;
+  const items = CHECKS.map(c => `
+    <details class="dz ck-item" id="chk-${c.id}"${sts[c.id] === 'today' ? ' open' : ''}>
+      <summary><span class="ck-dot ${sts[c.id]}" id="ckd-${c.id}"></span><span class="ck-ttl">${c.title}</span><span class="dz-meta" id="ckm-${c.id}">${checkMeta(c, sts[c.id])}</span><span class="dz-ico">+</span></summary>
+      <div class="dz-bd">${checkBodyHTML(c)}</div>
+    </details>`).join('');
+  return `<div class="dz-group">
+    <div class="dz-group-lbl">📍 Controles · <span id="ck-count">${done}</span>/${CHECKS.length}</div>
+    <div class="ck-card">
+      <div class="today-lbl" style="color:var(--lun)">Eficiencia aeróbica · checks Z2</div>
+      <div class="ck-card-sub">Metros por latido · más alto = mejor motor</div>
+      <div class="ck-chart" id="ck-chart">${checkChartHTML()}</div>
+    </div>
+    ${items}
+  </div>`;
+}
+function refreshCheck(id) {
+  const c = CHECKS.find(x => x.id === id), sts = checkStatuses();
+  const res = document.getElementById('ckres-' + id); if (res) res.innerHTML = checkResultHTML(c);
+  CHECKS.forEach(x => {
+    const dot = document.getElementById('ckd-' + x.id); if (dot) dot.className = 'ck-dot ' + sts[x.id];
+    const meta = document.getElementById('ckm-' + x.id); if (meta) meta.textContent = checkMeta(x, sts[x.id]);
+  });
+  const ch = document.getElementById('ck-chart'); if (ch) ch.innerHTML = checkChartHTML();
+  const n = document.getElementById('ck-count'); if (n) n.textContent = CHECKS.filter(x => sts[x.id] === 'done').length;
+}
+function nextCheck() { const sts = checkStatuses(); return CHECKS.find(c => sts[c.id] === 'today' || sts[c.id] === 'next'); }
+function goCheck(id) {
+  switchView('log');
+  requestAnimationFrame(() => {
+    const el = document.getElementById('chk-' + id);
+    if (el) { el.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+}
+const DAY_NAME = { lun:'el lunes', mie:'el miércoles', vie:'el viernes', sab:'el sábado', race:'el domingo' };
+
+// Aviso en RUTINA: la semana del control, y en grande el día que toca.
+function checkBannerHTML(dayId, wk) {
+  const ck = CHECKS.find(c => c.wk === wk && c.type !== 'race');
+  if (!ck) return '';
+  const res = checkResult(ck);
+  if (ck.day !== dayId) {
+    return `<div class="banner ck-banner" onclick="selDay('${ck.day}')">📍 Esta semana hay control: <b>${ck.title}</b> ${DAY_NAME[ck.day]}. Toca para verlo →</div>`;
+  }
+  return `<div class="ck-today">
+    <div class="today-lbl" style="color:var(--sab)">📍 ${res ? 'Control registrado' : 'Hoy toca control'}</div>
+    <div class="ck-today-t">${ck.title}</div>
+    <div class="ck-today-why">${ck.why}</div>
+    ${res ? `<div class="today-meta">${fmtPace(res.pace)}/km · FC ${res.fc || '—'}${res.eff && ck.type === 'z2' ? ` · ${fmtNum(res.eff, 2)} m/latido` : ''}</div>`
+      : `<div class="rules">${CHECK_PROTO[ck.type].map(p => `<p>${p}</p>`).join('')}</div>`}
+    <button class="cbtn" onclick="goCheck('${ck.id}')">${res ? 'Ver comparación' : 'Apuntar resultado'} →</button>
+  </div>`;
+}
+
+// ══════════════════════════════════════════════════════════════ REPORTE — texto listo para pegar en el chat
+function buildReport(focusId) {
+  const wk = getWeekKey(), cur = loadLog()[wk] || {};
+  const ph = PHASES.find(x => x.id === CURRENT_PHASE_ID) || curPhase;
+  const wkN = planWeekNow(), row = rowForWeek(ph, wkN);
+  const L = [];
+  L.push(`📋 REPORTE 15K · ${fmtDateEs(todayISO(), { weekday:'long', day:'numeric', month:'long' })}`);
+  L.push(`Semana ${wkN} de 23 · ${ph.short} ${ph.label.toLowerCase()}`);
+  if (row) L.push(`Plan de la semana: Lun ${cellForWeek(row.lun, row, wkN)} · Mié ${cellForWeek(row.mie, row, wkN)} · Vie ${cellForWeek(row.vie, row, wkN)}`);
+
+  const focus = focusId && CHECKS.find(c => c.id === focusId);
+  if (focus) {
+    L.push('', `📍 CONTROL: ${focus.title.toUpperCase()}`);
+    L.push(checkLine(focus) || `• ${focus.title}: sin datos todavía`);
+  }
+
+  L.push('', '🗓 ESTA SEMANA');
+  ph.days.forEach(d => {
+    const dd = cur[d.id] || {}, p = [];
+    if (dd.done) p.push('✓ hecha');
+    if (dd.sesion) p.push(dd.sesion);
+    if (dd.km) p.push(`${dd.km} km`);
+    if (dd.ritmo) p.push(dd.ritmo);
+    if (dd.fc) p.push(`FC ${dd.fc}`);
+    if (dd.feel) p.push(`sensación ${dd.feel}/5`);
+    if (dd.buena) p.push('buenas sensaciones');
+    if (dd.molestia) p.push('⚠️ molestia');
+    L.push(`• ${d.tab} ${d.titleShort || d.title}: ${p.join(' · ') || 'sin registrar'}`);
+    if (dd.nota) L.push(`  Nota: ${dd.nota}`);
+  });
+  const sum = [];
+  if (cur.km_semana) sum.push(`${cur.km_semana} km`);
+  if (cur.sueño) sum.push(`sueño ${cur.sueño} h`);
+  if (cur.energia) sum.push(`energía ${cur.energia}/5`);
+  if (sum.length) L.push(`Semana: ${sum.join(' · ')}`);
+  if (cur.nota_semana) L.push(`Nota: ${cur.nota_semana}`);
+
+  const lines = CHECKS.filter(c => c !== focus).map(checkLine).filter(Boolean);
+  if (lines.length) L.push('', '📍 CONTROLES', ...lines);
+  const nx = nextCheck();
+  if (nx && nx !== focus) L.push(`Próximo: ${nx.title} · ${fmtDateEs(nx.date)}`);
+
+  const ls = LESSONS.find(l => l.wk === wkN);
+  if (ls) L.push('', `🎓 Lección de la semana: ${ls.t}${lessonRead(ls.wk) ? ' (✓ aprendida)' : ''}`);
+  L.push('', '❓ Dudas / molestias: ');
+  return L.join('\n');
+}
+function checkLine(c) {
+  const r = checkResult(c), d = checkData(c);
+  if (!r) return null;
+  const p = [`${fmtNum(r.km, 2)} km`, fmtDur(r.sec), `${fmtPace(r.pace)}/km`];
+  if (r.fc) p.push(`FC ${r.fc}`);
+  if (d.fcmax) p.push(`FC máx ${d.fcmax}`);
+  if (d.cad) p.push(`cadencia ${d.cad}`);
+  if (c.type === 'z2' && r.eff) p.push(`${fmtNum(r.eff, 2)} m/latido`);
+  const cmp = compareToRef(c);
+  if (cmp) p.push(`vs referencia: ${cmp.txt}`);
+  if (c.type === 'test') p.push(`→ ritmo 15K ${projection(r).txt}`);
+  let s = `• ${c.title} (${fmtDateEs(c.date)}): ${p.join(' · ')}`;
+  if (d.nota) s += `\n  Nota: ${d.nota}`;
+  return s;
+}
+function openReport(focusId) {
+  document.getElementById('rep-text').value = buildReport(focusId);
+  document.getElementById('rep-share').style.display = navigator.share ? '' : 'none';
+  document.getElementById('rep-copy').textContent = 'Copiar';
+  document.getElementById('rep-sheet').classList.add('open');
+}
+function closeReport() { document.getElementById('rep-sheet').classList.remove('open'); }
+function copyReport() {
+  const ta = document.getElementById('rep-text'), btn = document.getElementById('rep-copy');
+  const ok = () => { btn.textContent = '✓ Copiado'; };
+  const fallback = () => { ta.focus(); ta.select(); try { document.execCommand('copy'); ok(); } catch(e) {} };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(ok, fallback);
+  else fallback();
+}
+function shareReport() {
+  const text = document.getElementById('rep-text').value;
+  if (navigator.share) navigator.share({ title:'Reporte 15K', text }).catch(() => {});
+}
+
+// ══════════════════════════════════════════════════════════════ MODO NOVATO — una lección por semana
+// Cada lección llega justo antes de que el plan la necesite (la de geles, la semana en que la
+// tirada pasa de 60 min; la de carga de hidratos, la semana antes de la carrera) y está pensada
+// para alguien que entrena a las 6:00 en ayunas.
+const NOVATO_KEY = 'mm21k_novato', LESSONS_KEY = 'mm21k_lessons';
+const novatoOn = () => lsGet(NOVATO_KEY, true) !== false;
+const lessonRead = wk => !!lsGet(LESSONS_KEY, {})[wk];
+function toggleLessonRead(wk, btn) {
+  const all = lsGet(LESSONS_KEY, {});
+  all[wk] = !all[wk];
+  lsSet(LESSONS_KEY, all);
+  if (btn) { btn.classList.toggle('on', all[wk]); btn.textContent = all[wk] ? '✓ Aprendida' : 'Marcar como aprendida'; }
+  const k = document.getElementById('ls-k-' + wk);
+  if (k) k.textContent = `🎓 Novato · sem ${wk}${all[wk] ? ' · ✓' : ''}`;
+}
+function toggleNovato() {
+  lsSet(NOVATO_KEY, !novatoOn());
+  renderGuidePage(); renderPage();
+}
+function weekRange(wk) {
+  const a = new Date(Date.UTC(2026, 10, 16 + 7 * (wk - 1))), b = new Date(a.getTime() + 6 * 864e5);
+  const f = (d, m) => d.toLocaleDateString('es-ES', m ? { day:'numeric', month:'short', timeZone:'UTC' } : { day:'numeric', timeZone:'UTC' });
+  return a.getUTCMonth() === b.getUTCMonth() ? `${f(a)}-${f(b, 1)}` : `${f(a, 1)} - ${f(b, 1)}`;
+}
+function lessonBody(l) {
+  const read = lessonRead(l.wk);
+  return `<div class="ls-d">${l.d}</div>
+    <div class="ls-how"><b>${l.hl || 'Cómo, con tus 6:00'}:</b> ${l.h}</div>
+    <button class="ls-read ${read ? 'on' : ''}" onclick="toggleLessonRead(${l.wk}, this)">${read ? '✓ Aprendida' : 'Marcar como aprendida'}</button>`;
+}
+function lessonCardHTML(l) {
+  return `<details class="lesson">
+    <summary><div class="ls-ico">${l.ico}</div>
+      <div style="flex:1;min-width:0"><div class="ls-k" id="ls-k-${l.wk}">🎓 Novato · sem ${l.wk}${lessonRead(l.wk) ? ' · ✓' : ''}</div><div class="ls-t">${l.t}</div></div>
+      <span class="dz-ico">+</span></summary>
+    <div class="ls-bd">${lessonBody(l)}</div>
+  </details>`;
+}
+function lessonRowsHTML(list, wkNow) {
+  return list.map(l => `<div class="ls-row" onclick="openLesson(${l.wk})">
+      <span class="ls-wk">S${l.wk}</span><span class="ls-row-t">${l.ico} ${l.t}</span>
+      ${l.wk === wkNow ? '<span class="prog-now-tag">AHORA</span>' : lessonRead(l.wk) ? '<span class="ls-ok">✓</span>' : ''}
+    </div>`).join('');
+}
+function openLesson(wk) {
+  const l = LESSONS.find(x => x.wk === wk); if (!l) return;
+  document.getElementById('gl-body').innerHTML = `
+    <div class="gl-cat">🎓 Lección · semana ${l.wk} · ${weekRange(l.wk)}</div>
+    <div class="gl-term">${l.ico} ${l.t}</div>
+    <div class="gl-text">${lessonBody(l)}</div>`;
+  document.getElementById('gl-sheet').classList.add('open');
+}
+
+const LESSONS = [
+  { wk:1, ico:'🌅', t:'Correr a las 6:00 en ayunas',
+    d:'Al levantarte llevas 8-10 horas sin comer. Los músculos tienen su reserva de energía (<b>glucógeno</b>) casi intacta, pero la del hígado está medio vacía. Para un <b>rodaje Z2 de menos de 60 minutos</b> no pasa nada: a ritmo suave el cuerpo tira mucho de grasa. Lo que no tolera bien el ayuno es lo largo (más de 60-75 min) y lo intenso.',
+    h:'Un vaso grande de agua al levantarte, 5-8 min andando antes de trotar (a esa hora el cuerpo está frío y rígido) y desayuno de verdad nada más volver: proteína + hidratos.' },
+  { wk:2, ico:'🐢', t:'Ir lento es el plan',
+    d:'En Z2, tu ritmo lo decide tu corazón, no tú: hoy son unos 9\'/km y es exactamente lo que toca. Correr suave hace crecer el motor aeróbico (más capilares, más mitocondrias, un corazón que bombea más sangre por latido) <b>sin castigar los tendones</b>. Si vas más rápido, entrenas menos esa parte y te cansas más. La mejora se ve así: <b>mismo pulso, ritmo más rápido</b>, semana a semana.',
+    h:'Mira la FC y el test del habla, no el ritmo. Un día a 9\'20" con FC 143 está bien hecho. Lo que cuenta es la tendencia en los checks de control, no un día suelto.' },
+  { wk:3, ico:'⚖️', t:'Qué es la carga de entrenamiento',
+    d:'La <b>carga</b> es cuánto estrés le metes al cuerpo: <b>cuánto</b> corres (volumen: minutos o km) multiplicado por <b>lo fuerte</b> que vas (intensidad: FC, esfuerzo). 30 min suaves son poca carga; 30 min de series, mucha más. El cuerpo se adapta si la carga sube <b>poco a poco</b> y hay descanso entre medias; si sube de golpe, llegan las lesiones. La palabra también se usa para los kilos del gym y para la carga de hidratos antes de una carrera (lección de la semana 22).',
+    hl:'Cómo verla',
+    h:'El Apple Watch la calcula: app Fitness del iPhone → <b>Carga de entrenamiento</b>. Al acabar cada entreno, el Watch te pide puntuar el esfuerzo del 1 al 10: hazlo siempre. Regla práctica: no subir más de un 10% por semana el tiempo total corriendo (el plan ya lo respeta).' },
+  { wk:4, ico:'🔋', t:'Descarga + tu primer check',
+    d:'Esta semana bajas el volumen. No es perder el tiempo: el cuerpo <b>no mejora mientras entrenas, sino mientras se recupera</b>. Y como vienes descansado, es el mejor momento para medir. El lunes 7 haces el <b>Check Z2 #1</b>: el mismo circuito del 23 de noviembre, 30 minutos, y comparamos.',
+    h:'Las mismas condiciones que el 23 nov: 6:00, en ayunas, mismas zapatillas. Corre por sensaciones sin mirar el ritmo. Al acabar, apunta km, tiempo, FC y cadencia en LOG → Controles: la app calcula tus <b>metros por latido</b>. Si suben, el motor mejora.' },
+  { wk:5, ico:'🩹', t:'Molestia normal o aviso de lesión',
+    d:'Es la semana más cargada de la fase, y entre la semana 3 y la 6 es cuando más lesiones aparecen en quien empieza (tibia, Aquiles, rodilla). Las agujetas y el cansancio general son normales. Lo que no lo es: un dolor <b>localizado</b> (lo señalas con un dedo), que <b>empeora</b> mientras corres o que sigue ahí <b>al día siguiente</b>.',
+    h:'Usa la regla del dolor: de 0 a 3/10 y no empeora → sigues. Más de 3, va a más o te hace cojear → paras, lo apuntas en el LOG y me pasas reporte. Por la mañana, al bajar escaleras: si el primer paso molesta (Aquiles, planta del pie), dímelo.' },
+  { wk:6, ico:'🎄', t:'Navidad sin perder lo ganado',
+    d:'Semana de descarga que coincide con cenas, alcohol y horarios raros. Una semana floja no te quita forma: hacen falta 2-3 semanas sin correr para notarlo. El alcohol y las cenas tardías <b>suben la FC al día siguiente</b> (5-10 lpm), así que el rodaje parecerá más duro: no es que estés peor.',
+    h:'El Check Z2 #2 es el lunes 21, antes de las fiestas fuertes. No lo hagas tras una cena larga: muévelo un día si hace falta. Si te acuestas tarde, mejor 20 minutos suaves que madrugar sin dormir.' },
+  { wk:7, ico:'🎯', t:'Un día duro, dos fáciles',
+    d:'Empieza la Fase 2 y aparece el <b>fartlek</b> del miércoles, tu primer trabajo de calidad. Los corredores que más mejoran hacen un <b>80% suave y un 20% duro</b>. El error típico es hacerlo todo "a medias": demasiado rápido para recuperar y demasiado lento para mejorar.',
+    h:'A las 6:00 el cuerpo tarda más en arrancar: haz los 10-12 min de trote completos antes del primer cambio de ritmo. Lunes y viernes siguen siendo Z2 estricto aunque te encuentres genial.' },
+  { wk:8, ico:'🍌', t:'Cuándo dejar de correr en ayunas',
+    d:'La tirada del viernes llega a 60 minutos. A partir de ahí, en ayunas, el hígado se queda sin reserva y puede llegar <b>la pájara</b>: piernas vacías, mareo y un ritmo que se cae sin motivo. La regla del plan: <b>menos de 60 min suaves, en ayunas vale; más de 60-75 min o días de calidad, algo antes</b>.',
+    h:'No hace falta madrugar más: un plátano, 2-3 dátiles o una tostada con miel <b>15-30 min antes</b> de salir, con agua. El café también vale. Pruébalo este viernes: es la base del desayuno de la carrera.' },
+  { wk:9, ico:'🧥', t:'Frío, oscuridad y agua',
+    d:'Enero a las 6:00 es lo más duro del plan. Con frío, el cuerpo gasta más y los músculos están más rígidos, así que el calentamiento se alarga. Y aunque no tengas sed, tras la noche sales <b>algo deshidratado</b>, lo que sube la FC unas pulsaciones.',
+    h:'Vístete como si hiciera <b>10 °C más</b> de lo que marca el termómetro: al salir tienes que pasar un poco de frío. Capas finas, gorro y guantes (te los quitas si sobran). Frontal o algo reflectante. Un vaso grande de agua nada más levantarte.' },
+  { wk:10, ico:'📈', t:'Supercompensación + Check #3',
+    d:'Entrenas, te cansas, descansas… y el cuerpo vuelve <b>un poco más fuerte que antes</b>. Eso es la supercompensación, y por eso las descargas forman parte del plan. El lunes 18 es el <b>Check Z2 #3</b>: con 9 semanas encima, aquí debería verse la mejora en los metros por latido.',
+    h:'El mismo protocolo de siempre. Al acabar, en LOG → Controles verás la barra nueva junto a las anteriores. Pulsa "Pasar reporte" y lo comentamos.' },
+  { wk:11, ico:'⚡', t:'Geles (1): qué son y cuándo se usan',
+    d:'Un <b>gel</b> es un sobre con 20-30 g de hidratos fáciles de digerir: energía rápida sin masticar. Los músculos tienen reserva para unos 90 min a ritmo suave, pero tú sales en ayunas, con el hígado medio vacío. Por eso la regla es: <b>más de 60-75 minutos → gel</b>. En un rodaje de 30-45 min no hace falta y solo te pesaría en el estómago.',
+    h:'El estómago también se entrena. Este viernes (tirada de unos 65 min): algo ligero antes y <b>medio gel hacia el minuto 35-40</b>, con 3-4 sorbos de agua. Si el gel no es isotónico, sin agua se te queda en el estómago como un ladrillo. Apunta en la nota cómo te sentó.' },
+  { wk:12, ico:'💓', t:'Deriva cardiaca: la FC sube sin acelerar',
+    d:'En el tempo y en las tiradas largas verás que, al mismo ritmo, la FC va subiendo poco a poco en la segunda mitad. Es la <b>deriva cardiaca</b>: el calor, algo de deshidratación y el cansancio hacen que el corazón trabaje más para lo mismo. Es normal. Por eso los checks Z2 son siempre de 30 minutos: así comparamos lo mismo.',
+    h:'Si en la tirada la FC pasa de 145 en la parte final, baja un poco el ritmo o camina un minuto. Beber en las tiradas de más de 60 min reduce la deriva.' },
+  { wk:13, ico:'🧪', t:'Geles (2): tu protocolo',
+    d:'Ya sabes si medio gel te sienta bien. Ahora toca fijar <b>tu</b> protocolo: qué gel, cuándo y con cuánta agua. Algunos llevan <b>cafeína</b>: ayuda, pero puede revolver el estómago o subirte el pulso. Si lo quieres usar en la carrera, se prueba aquí, nunca por primera vez el 25 de abril.',
+    h:'Tirada de 75 min del viernes: desayuno ligero 20-30 min antes y <b>un gel entero hacia el minuto 40-45</b>, con agua. Si la organización da geles en el avituallamiento, averigua la marca y pruébala. Apunta marca, minuto y cómo te sentó.' },
+  { wk:14, ico:'⏱', t:'Cómo correr el test 5K',
+    d:'El miércoles 17 haces el <b>test 5K</b>, el control más importante del plan: de tu tiempo sale el <b>ritmo 15K</b> para toda la Fase 3 (ritmo de 5K + 20-30"/km). Hacerlo bien no es salir a tope, es <b>repartir</b>: que el último kilómetro sea igual de rápido o más que el primero.',
+    h:'Esta vez <b>no en ayunas</b>: algo ligero al levantarte. 15 min de calentamiento. Km 1 contenido (te parecerá que vas lento: bien), km 2-4 constantes y fuertes, km 5 lo que quede. Apunta tiempo, FC media y FC máxima en LOG → Controles: la app te calcula el ritmo 15K.' },
+  { wk:15, ico:'🎚', t:'El ritmo de carrera y el reloj',
+    d:'Los miércoles se corren ahora a <b>ritmo 15K</b>, el que salió del test. El objetivo es que el cuerpo lo memorice: reconocerlo sin mirar el reloj. Ir más rápido no es mejor, es entrenar otra cosa.',
+    hl:'Cómo',
+    h:'En el Apple Watch, en las opciones del entreno de correr, configura una <b>alerta de ritmo</b> con tu ritmo 15K ± 5". Mira el reloj al principio de cada serie, sostenlo por sensaciones y compruébalo al final.' },
+  { wk:16, ico:'😴', t:'Dormir también es entrenar',
+    d:'Con el despertador antes de las 6:00, cada hora de sueño que te quitas es recuperación que pierdes. En el sueño profundo se reparan músculos y tendones. Dormir menos de 6-7 h sube el riesgo de lesión y la FC en reposo, y los rodajes se notan más duros.',
+    h:'Cuenta hacia atrás: para dormir 7 h y media con el despertador a las 5:40, hay que estar dormido sobre las 22:10. Apunta las horas en LOG → Resumen de la semana. Después de entrenar, proteína + hidratos en la primera hora.' },
+  { wk:17, ico:'👟', t:'Zapatillas y kilómetros',
+    d:'Semana de descarga: buen momento para revisar el material. Una zapatilla dura unos <b>600-800 km</b>; con 85 kg, más cerca de 600. Si las de ahora van a llegar justas al 25 de abril, cómpralas <b>ya</b>: el día de la carrera tienen que llevar 50-100 km, nunca estrenarse.',
+    hl:'Cómo',
+    h:'Suma tus km en la app Fitness. Si compras, el mismo modelo o uno muy parecido. Prueba también los calcetines de la carrera: las ampollas salen más por el calcetín que por la zapatilla.' },
+  { wk:18, ico:'🍝', t:'Comer para la tirada larga',
+    d:'La tirada llega a 11 km, más de 1h20. Ya no basta con un plátano: necesitas el <b>desayuno de carrera</b> y uno o dos geles. La cena de la víspera también cuenta: hidratos normales (arroz, pasta, patata), nada muy graso ni picante.',
+    h:'Viernes: desayuno 20-30 min antes (el que vayas a usar en la carrera), gel a los 40-45 min y, si pasas de 1h30, otro a los 75-80. Agua con cada gel. Apunta qué comiste y cómo fue.' },
+  { wk:19, ico:'🧠', t:'La tirada clave y la cabeza',
+    d:'El viernes 26 (Viernes Santo) es la tirada más larga del plan: 12-13 km con los 3 últimos a ritmo 15K. Si sale, <b>los 15 km ya están en las piernas</b>; el afinado y el día de la carrera ponen el resto. Mentalmente, 13 km se hacen largos si los piensas de una vez.',
+    h:'Divídela en 3 bloques: "calentar" (km 1-4), "trabajar" (km 5-9) y "cerrar" (los 3 a ritmo). Solo piensas en el bloque en el que estás. Apunta en LOG → Controles a qué ritmo salieron los 3 últimos.' },
+  { wk:20, ico:'🎽', t:'El ensayo general',
+    d:'El viernes 2 de abril haces 11 km <b>como si fuera el 25</b>: misma ropa, mismas zapatillas, mismo desayuno y mismo gel. La carrera no sale a tus 6:00, así que desayunarás a una hora distinta: <b>ensáyalo</b>.',
+    hl:'Cómo',
+    h:'Mira la hora de salida oficial y calcula: desayuno 2-3 h antes (algo más sólido: pan con miel o mermelada, plátano, café) y un picoteo 20-30 min antes de salir. Apunta qué cambiarías: roces, estómago, ropa.' },
+  { wk:21, ico:'📉', t:'Afinado: menos es más',
+    d:'Empieza el afinado: bajas el volumen un 20-40% y mantienes toques de ritmo. Es normal sentirse <b>raro</b>: piernas pesadas algunos días, ganas de hacer más, nervios. La forma ya está hecha; ahora solo se puede perder si haces de más.',
+    hl:'Cómo',
+    h:'No añadas km "por si acaso" ni pruebes nada nuevo (zapatillas, ejercicios, comida). Duerme y come normal. Si te sobra energía, es buena señal: guárdala para el 25.' },
+  { wk:22, ico:'🍚', t:'Carga de hidratos: para un 15K, ligera',
+    d:'La <b>carga de hidratos</b> consiste en llenar al máximo el depósito de glucógeno de los músculos antes de una carrera larga. En un maratón es clave; en tu 15K (unas 1h50-2h) basta con un <b>pequeño extra</b> los 2 días previos, el desayuno de carrera y un gel. No es un atracón de pasta: comer de más el sábado solo te hace llegar pesado.',
+    hl:'Cómo',
+    h:'Viernes y sábado: un poco más de arroz, pasta, pan, patata o fruta en cada comida, y algo menos de grasa. La cena del sábado, pronto, normal y con poca fibra (sin legumbres ni mucha ensalada). Agua repartida durante el día.' },
+  { wk:23, ico:'🏁', t:'Semana de carrera',
+    d:'Todo está hecho. Esta semana solo hay que <b>no estropearlo</b>: rodajes cortos, sueño y logística. El sábado 24, solo 15 min de activación. El domingo: los 3 primeros km contenidos, ritmo objetivo hasta el 10, aguantar del 10 al 13 y lo que quede al final.',
+    hl:'Cómo',
+    h:'Recoge el dorsal con tiempo. Deja el kit preparado la noche antes (dorsal con imperdibles, gel, ropa probada, reloj cargado). Gel hacia el km 8-9 con agua. Al acabar, apunta tu tiempo en LOG → Controles y pásame el reporte final.' },
+];
 
 // ══════════════════════════════════════════════════════════════ TIMER
 // Con marcas de tiempo: iOS congela la página al bloquear la pantalla, así que contar ticks
@@ -1394,7 +1953,11 @@ const GLOSSARY = [
   { k:'recamara', c:'intensidad', t:'Repeticiones en la recámara', a:['en la recámara','recámara'], d:'Las repeticiones que aún podrías hacer al acabar la serie. "2 en la recámara" = paras cuando todavía podrías hacer 2 más con buena técnica.' },
   { k:'cadencia', c:'intensidad', t:'Cadencia', a:['cadencia'], d:'Pasos por minuto. Estás en ~156; subir a 160+ con pasos más cortos (no más largos) reduce el impacto en rodillas y caderas.' },
   { k:'ayunas', c:'intensidad', t:'Entrenar en ayunas', a:['en ayunas','ayunas'], d:'Correr sin desayunar. Vale para sesiones cortas y suaves; para más de 60-75 min o días intensos, come algo ligero antes (un plátano).' },
-  { k:'gel', c:'intensidad', t:'Gel', a:['gel','geles'], d:'Sobre de carbohidrato concentrado para tomar corriendo. Se prueba en las tiradas largas, nunca por primera vez el día de la carrera.' },
+  { k:'glucogeno', c:'intensidad', t:'Glucógeno', a:['glucógeno'], d:'La reserva de hidratos de los músculos y el hígado: el combustible para ir rápido. Da para unos 90 min a ritmo suave; en ayunas, la del hígado está medio vacía.' },
+  { k:'pajara', c:'intensidad', t:'Pájara', a:['pájara'], d:'Bajón brusco cuando se acaba el glucógeno: piernas vacías, mareo y un ritmo que se cae. Se evita comiendo algo antes y con geles en lo largo.' },
+  { k:'deriva', c:'intensidad', t:'Deriva cardiaca', a:['deriva cardiaca'], d:'La FC sube poco a poco al mismo ritmo en la segunda mitad de una sesión larga (calor, deshidratación, cansancio). Es normal.' },
+  { k:'mlatido', c:'intensidad', t:'Metros por latido', a:['metros por latido','m/latido'], d:'Cuántos metros avanzas con cada latido en un rodaje Z2: tu velocidad (metros por minuto) entre la FC media. Si sube de un check a otro, tu motor aeróbico mejora.', h:'23 nov: 3.300 m en 29:57 a FC 143 → 0,77 m/latido.' },
+  { k:'gel', c:'intensidad', t:'Gel', a:['gel','geles'], d:'Sobre de carbohidrato concentrado para tomar corriendo. Se usa en sesiones de más de 60-75 min. Se prueba en las tiradas largas, nunca por primera vez el día de la carrera.', h:'Primera prueba: medio gel en la tirada de la semana 11. Protocolo completo en la semana 13. Siempre con unos sorbos de agua, salvo los isotónicos.' },
   // Técnica de carrera
   { k:'skippinga', c:'tecnica', t:'Skipping A', a:['skipping a','skipping alto'], d:'Avanzar muy poco elevando las rodillas hasta la altura de la cadera, con pasos rápidos y apoyando la parte delantera del pie.' },
   { k:'skippingb', c:'tecnica', t:'Skipping B', a:['skipping b'], d:'Como el A, pero al bajar estiras la pierna hacia delante y "rascas" el suelo hacia atrás.' },
@@ -1447,6 +2010,9 @@ const GLOSSARY = [
   { k:'supercomp', c:'plan', t:'Supercompensación', a:['supercompensación'], d:'Tras descansar de una carga, el cuerpo vuelve algo más fuerte que antes. Por eso funcionan las descargas y el afine.' },
   { k:'volumen', c:'plan', t:'Volumen', a:['volumen'], d:'Cantidad total de entrenamiento (minutos o km por semana). Sube poco a poco: tendones y huesos tardan más que el corazón en adaptarse.' },
   { k:'regladolor', c:'plan', t:'Regla del dolor', a:['regla del dolor'], d:'Molestia de 0-3/10 que no empeora: sigue. Más de 3, que va a más, que te hace cojear o que sigue al día siguiente: para y avisa.' },
+  { k:'carga', c:'plan', t:'Carga de entrenamiento', a:['carga'], d:'Cuánto estrés le metes al cuerpo: <b>volumen</b> (cuánto corres) por <b>intensidad</b> (lo fuerte que vas). Tiene que subir poco a poco, con descargas entre medias. En el gym, "carga" también son los kilos.', h:'El Watch la calcula en la app Fitness → Carga de entrenamiento. Puntúa el esfuerzo del 1 al 10 al acabar cada entreno.' },
+  { k:'cargahc', c:'plan', t:'Carga de hidratos', a:['carga de hidratos','carga de carbohidratos'], d:'Comer algo más de hidratos los días previos a una carrera para llegar con el depósito lleno. Para un 15K basta un extra ligero los 2 días previos, sin atracones.' },
+  { k:'checkz2', c:'plan', t:'Check Z2', a:['check z2'], d:'Control en las semanas de descarga (4, 6 y 10): el mismo circuito, 30 min en Z2 y las mismas condiciones que el 23 nov. Mide si mejoras sin forzar nada.', h:'Apunta km, tiempo, FC y cadencia en LOG → Controles y pulsa "Pasar reporte".' },
   { k:'ensayo', c:'plan', t:'Ensayo general', a:['ensayo general'], d:'La tirada de la semana 20 haciéndolo todo como el día de la carrera: hora, desayuno, ropa, zapatillas y gel.' },
   { k:'negative', c:'plan', t:'Negative split', a:['negative split'], d:'Correr la segunda mitad más rápida que la primera. Empezar contenido es la estrategia que mejor funciona.' },
   { k:'avituallamiento', c:'plan', t:'Avituallamiento', a:['avituallamiento','avituallamientos'], d:'Puntos de la carrera con agua (y a veces comida). Bebe aunque sea un poco en cada uno.' },
@@ -1456,7 +2022,7 @@ const GL_ALIAS = new Map();
 GLOSSARY.forEach(g => g.a.forEach(a => GL_ALIAS.set(a.toLowerCase(), g.k)));
 const GL_RE = new RegExp('(?<![\\p{L}\\p{N}])(' + [...GL_ALIAS.keys()].sort((x,y)=>y.length-x.length)
   .map(a=>a.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|') + ')(?![\\p{L}\\p{N}])', 'giu');
-const GL_SKIP = 'summary,button,input,textarea,th,.today-lbl,.today-val,.dz-group-lbl,.hero-title,.wod-clk,.wod-rx,.phase-stat b,.sl,.htag,.coll-lbl,.mov-block-title,.gl,.gl-sheet,.guide-list';
+const GL_SKIP = 'summary,button,.ls-row,.ck-banner,input,textarea,th,.today-lbl,.today-val,.dz-group-lbl,.hero-title,.wod-clk,.wod-rx,.phase-stat b,.sl,.htag,.coll-lbl,.mov-block-title,.gl,.gl-sheet,.guide-list';
 
 // Subraya la primera aparición de cada concepto dentro de `root`.
 function linkGlossary(root) {
@@ -1530,6 +2096,11 @@ function renderGuidePage() {
       <div class="hero-eyebrow">${GLOSSARY.length} conceptos explicados</div>
       <div class="hero-title" id="guide-hero-title" style="color:var(--sab)">GUÍA</div>
     </div>
+    <div class="nv-row">
+      <div><div class="nv-t">🎓 Modo novato</div><div class="nv-s">Una lección por semana en RUTINA, pensada para entrenar a las 6:00</div></div>
+      <button class="nv-sw ${novatoOn() ? 'on' : ''}" onclick="toggleNovato()" aria-label="Modo novato"></button>
+    </div>
+    ${novatoOn() ? `<div class="dz-group">${dz('🎓 Escuela · 23 lecciones', lessonRowsHTML(LESSONS, planWeekNow()), { meta: `${LESSONS.filter(l => lessonRead(l.wk)).length}/23` })}</div>` : ''}
     <input class="log-input guide-search" type="search" enterkeyhint="search" placeholder="Buscar: fartlek, Z2, rumano…" value="${guideQuery.replace(/"/g,'&quot;')}"
       oninput="guideQuery=this.value; renderGuide()">
     <div class="seg-row" id="guide-cats">${cats.map(([c,l]) => `<button class="seg ${c===guideCat?'active':''}" data-c="${c}" onclick="selGuideCat('${c}')">${l}</button>`).join('')}</div>
