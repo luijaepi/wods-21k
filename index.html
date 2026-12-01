@@ -424,6 +424,27 @@ details.lesson > summary::-webkit-details-marker { display: none; }
 .tec-inline { cursor: pointer; }
 .yt-link { display: inline-flex; align-items: center; margin-top: 10px; min-height: 34px; padding: 0 12px; border-radius: 8px; background: rgba(255,69,96,.1); border: 1px solid rgba(255,69,96,.35); color: #ff8a9c; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; text-decoration: none; }
 
+/* ── CADENCIA ── */
+.cad-pill { display: flex; align-items: center; gap: 12px; margin-top: 10px; padding: 10px 12px; border-radius: 11px; background: rgba(71,201,255,.08); border: 1px solid rgba(71,201,255,.3); cursor: pointer; }
+.cad-pill-k { font-size: 9.5px; font-weight: 800; letter-spacing: .12em; color: var(--mie); text-transform: uppercase; white-space: nowrap; }
+.cad-pill-v { font-family: 'DM Mono', monospace; font-size: 28px; font-weight: 500; line-height: 1.05; color: var(--text); }
+.cad-pill-v span { font-size: 12px; color: var(--muted2); }
+.cad-pill-r { margin-left: auto; text-align: right; min-width: 0; }
+.cad-pill-last { font-size: 12.5px; color: var(--muted2); }
+.cad-pill-last b { font-family: 'DM Mono', monospace; font-size: 15px; }
+.cad-pill-last.ok b { color: var(--lun); }
+.cad-pill-last.low b { color: var(--mov); }
+.cad-pill-hint { font-size: 10.5px; color: var(--muted2); margin-top: 3px; }
+.cad-chart { position: relative; display: flex; gap: 8px; align-items: flex-end; height: 128px; margin: 14px 0 4px; }
+.cad-tline { position: absolute; left: 0; right: 0; border-top: 1px dashed var(--sab); opacity: .7; }
+.cad-tline span { position: absolute; right: 0; top: -16px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--sab); }
+.cad-ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 12px; }
+.cad-step { background: var(--s3); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; font-size: 10.5px; color: var(--muted2); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; }
+.cad-step b { font-family: 'DM Mono', monospace; font-size: 15px; color: var(--text); margin-left: auto; }
+.cad-step.now { border-color: var(--sab); background: rgba(232,255,71,.07); }
+.cad-step.now b { color: var(--sab); }
+.cad-step .prog-now-tag { margin-left: 0; }
+
 /* ── TIMER BAR ── */
 .tbar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(9,9,9,0.97); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: 1px solid var(--border); padding-top: 8px; padding-left: max(18px, var(--sil)); padding-right: max(18px, var(--sir)); padding-bottom: max(10px, calc(var(--sib) + 2px)); z-index: 100; }
 .tbar-inner { display: flex; gap: 6px; align-items: center; }
@@ -836,6 +857,7 @@ function switchView(v) {
   document.querySelectorAll('.nav-pill').forEach(el => el.classList.remove('active'));
   document.getElementById('pill-' + v).classList.add('active');
   document.getElementById('tabs').style.display = v === 'train' ? '' : 'none';
+  if (v === 'train') renderPage();
   if (v === 'log') renderLog();
   if (v === 'mov') renderMov();
   if (v === 'guia') renderGuidePage();
@@ -968,6 +990,7 @@ function renderPage() {
         <div class="today-val">${val}</div>
         <div class="today-meta">${metaLine}</div>
         ${nowRow ? `<div class="today-note">${nowRow.nota}</div>` : ''}
+        ${live ? cadPillHTML() : ''}
         ${live ? `<div class="today-note tec-inline" onclick="switchView('mov'); setMovMode('tec')">🎯 <b>Foco técnico:</b> ${tecCueForWeek(wkNow).replace(/<\/?b>/g,'')}</div>` : ''}
       </div>`;
   } else {
@@ -1114,7 +1137,9 @@ function renderLog() {
       </div>
       <div class="log-input-row">
         <div class="log-input-lbl">FC</div>
-        <input class="log-input" type="text" inputmode="numeric" placeholder="135 lpm" value="${dc.fc||''}" oninput="setField('${wk}','${dk}','fc',this.value)">
+        <input class="log-input" type="text" inputmode="numeric" placeholder="140" value="${dc.fc||''}" oninput="setField('${wk}','${dk}','fc',this.value)">
+        <div class="log-input-lbl">Cad.</div>
+        <input class="log-input" type="text" inputmode="numeric" placeholder="${cadTarget(planWeekNow())}" value="${dc.cad||''}" oninput="setField('${wk}','${dk}','cad',this.value)">
       </div>` : '';
     const fuerzaInputs = d.kind==='fuerza' ? `
       <div class="log-input-row">
@@ -1160,6 +1185,7 @@ function renderLog() {
         if(dd.km) parts.push(`${dd.km}km`);
         if(dd.ritmo) parts.push(dd.ritmo);
         if(dd.fc) parts.push(`❤️${dd.fc}`);
+        if(dd.cad) parts.push(`👣${dd.cad}`);
         if(dd.feel) parts.push(`😤${dd.feel}`);
         return `<div class="saved-row"><div class="saved-key" style="color:${d.color}">${d.tab}</div><div class="saved-val">${parts.join(' · ')||'—'}</div></div>`;
       }).join('');
@@ -1529,6 +1555,7 @@ function buildReport(focusId) {
   const L = [];
   L.push(`📋 REPORTE 15K · ${fmtDateEs(todayISO(), { weekday:'long', day:'numeric', month:'long' })}`);
   L.push(`Semana ${wkN} de 23 · ${ph.short} ${ph.label.toLowerCase()}`);
+  { const cs = cadSummary(); L.push(`Cadencia objetivo: ${cs.t}${cs.last ? ` · última ${cs.last.cad} (${fmtDateEs(cs.last.date)})` : ''}`); }
   if (row) L.push(`Plan de la semana: Lun ${cellForWeek(row.lun, row, wkN)} · Mié ${cellForWeek(row.mie, row, wkN)} · Vie ${cellForWeek(row.vie, row, wkN)}`);
 
   const focus = focusId && CHECKS.find(c => c.id === focusId);
@@ -1545,6 +1572,7 @@ function buildReport(focusId) {
     if (dd.km) p.push(`${dd.km} km`);
     if (dd.ritmo) p.push(dd.ritmo);
     if (dd.fc) p.push(`FC ${dd.fc}`);
+    if (dd.cad) p.push(`cadencia ${dd.cad}`);
     if (dd.feel) p.push(`sensación ${dd.feel}/5`);
     if (dd.buena) p.push('buenas sensaciones');
     if (dd.molestia) p.push('⚠️ molestia');
@@ -1733,6 +1761,81 @@ const LESSONS = [
     hl:'Cómo',
     h:'Recoge el dorsal con tiempo. Deja el kit preparado la noche antes (dorsal con imperdibles, gel, ropa probada, reloj cargado). Gel hacia el km 8-9 con agua. Al acabar, apunta tu tiempo en LOG → Controles y pásame el reporte final.' },
 ];
+
+// ══════════════════════════════════════════════════════════════ CADENCIA — objetivo de la semana
+// Subida lenta y realista desde tus datos (156 → 160 → 159): unos +2 pasos/min cada 2 semanas
+// hasta 170 en Z2. A ritmo 15K la cadencia sube sola unos 5 pasos más. Nunca 180: no es tu cifra.
+const CAD_SEED = [
+  { date:'2026-11-16', cad:156, txt:'3,74 km · 8\'49" · FC 144' },
+  { date:'2026-11-23', cad:160, txt:'3,30 km · 9\'04" · FC 143' },
+  { date:'2026-12-01', cad:159, txt:'4,52 km · 8\'47" · FC 146' },
+];
+const CAD_STEPS = [ [1,160], [3,162], [5,164], [7,166], [9,168], [11,170] ];
+function cadTarget(wk) { let t = CAD_STEPS[0][1]; CAD_STEPS.forEach(([w, c]) => { if (wk >= w) t = c; }); return t; }
+// "2026-W49" + "mie" → "2026-12-02"
+function logDayDate(wkKey, dayId) {
+  const m = /^(\d{4})-W(\d{2})$/.exec(wkKey); if (!m) return null;
+  const y = +m[1], w = +m[2], jan4 = new Date(Date.UTC(y, 0, 4));
+  const mon = new Date(jan4.getTime() - ((jan4.getUTCDay() || 7) - 1) * 864e5 + (w - 1) * 7 * 864e5);
+  const off = ({ lun:0, mar:1, mie:2, jue:3, vie:4, sab:5, dom:6, race:6 })[dayId];
+  if (off == null) return null;
+  return new Date(mon.getTime() + off * 864e5).toISOString().slice(0, 10);
+}
+// Historial: tus datos reales + todo lo que apuntes en el LOG (rodajes y controles).
+function cadHistory() {
+  const byDate = {};
+  CAD_SEED.forEach(e => { byDate[e.date] = Object.assign({}, e); });
+  const log = loadLog();
+  Object.entries(log).forEach(([wk, days]) => Object.entries(days || {}).forEach(([dk, dd]) => {
+    const c = parseInt(dd && dd.cad, 10), date = logDayDate(wk, dk);
+    if (c > 100 && date) byDate[date] = { date, cad:c, txt:[dd.km && `${dd.km} km`, dd.ritmo, dd.fc && `FC ${dd.fc}`].filter(Boolean).join(' · ') };
+  }));
+  CHECKS.forEach(c => { const d = checkData(c), v = parseInt(d.cad, 10); if (v > 100 && !byDate[c.date]) byDate[c.date] = { date:c.date, cad:v, txt:c.title }; });
+  return Object.values(byDate).sort((a, b) => a.date.localeCompare(b.date));
+}
+function cadSummary() {
+  const wk = planWeekNow(), t = cadTarget(wk), h = cadHistory(), last = h[h.length - 1];
+  const next = CAD_STEPS.find(([w]) => w > wk);
+  return { wk, t, last, h, next, diff: last ? last.cad - t : null };
+}
+function cadPillHTML() {
+  const s = cadSummary();
+  const ok = s.diff != null && s.diff >= -1;
+  return `<div class="cad-pill" onclick="openCadence()">
+    <div class="cad-pill-l"><div class="cad-pill-k">👣 Cadencia objetivo</div><div class="cad-pill-v">${s.t}<span> ppm</span></div></div>
+    <div class="cad-pill-r">${s.last ? `<div class="cad-pill-last ${ok ? 'ok' : 'low'}">Última: <b>${s.last.cad}</b> ${ok ? '✓' : `(${signed(s.diff, Math.abs(s.diff))})`}</div>` : ''}
+      <div class="cad-pill-hint">Metrónomo a ${s.t} · toca para más</div></div>
+  </div>`;
+}
+function openCadence() {
+  const s = cadSummary(), h = s.h.slice(-8);
+  const lo = Math.min(150, ...h.map(e => e.cad)), hi = Math.max(s.t + 2, ...h.map(e => e.cad));
+  const bar = v => Math.round(16 + 64 * (v - lo) / Math.max(1, hi - lo));
+  const tLine = bar(s.t);
+  const chart = `<div class="cad-chart"><div class="cad-tline" style="bottom:${tLine + 24}px"><span>objetivo ${s.t}</span></div>${h.map(e => `
+    <div class="ck-col"><div class="ck-val">${e.cad}</div><div class="ck-bar" style="height:${bar(e.cad)}px;background:${e.cad >= s.t - 1 ? 'var(--lun)' : 'var(--mie)'}"></div>
+    <div class="ck-lbl">${fmtDateEs(e.date, { day:'numeric', month:'short' }).toUpperCase()}</div></div>`).join('')}</div>`;
+  const ladder = CAD_STEPS.map(([w, c], i) => {
+    const we = (CAD_STEPS[i + 1] || [24])[0] - 1, now = s.wk >= w && s.wk <= we;
+    return `<div class="cad-step ${now ? 'now' : ''}"><span>Sem ${w}${we > w ? `-${we === 23 ? 23 : we}` : ''}</span><b>${c}</b>${now ? '<span class="prog-now-tag">AHORA</span>' : ''}</div>`;
+  }).join('');
+  document.getElementById('gl-body').innerHTML = `
+    <div class="gl-cat">👣 Cadencia · semana ${s.wk}</div>
+    <div class="gl-term">Objetivo: ${s.t} pasos/min en Z2</div>
+    <div class="gl-text">
+      ${s.last ? `Tu última cadencia: <b>${s.last.cad}</b> (${fmtDateEs(s.last.date)}${s.last.txt ? ` · ${s.last.txt}` : ''}). ${s.diff >= -1 ? 'Estás en el objetivo: mantenlo.' : `Te faltan <b>${-s.diff} pasos/min</b>: no es correr más rápido, es dar pasos un poco más cortos.`}` : ''}
+      ${s.next ? ` Desde la semana ${s.next[0]}, el objetivo sube a <b>${s.next[1]}</b>.` : ''}
+    </div>
+    ${chart}
+    <div class="gl-how"><b>Cómo llevarla:</b>
+      <br>1 · Metrónomo (app gratuita) o una lista de música a <b>${s.t} BPM</b> los 5 primeros minutos: un apoyo por cada clic.
+      <br>2 · Sin metrónomo: cuenta los apoyos de <b>un pie</b> durante 30" y multiplica por 4. Para ${s.t}, unos <b>${Math.round(s.t / 4)}</b>.
+      <br>3 · Pasos más cortos y silenciosos, no más rápidos: el ritmo y la FC deben quedar igual.
+      <br>4 · A ritmo 15K (series y carrera) sale sola unos 5 más: <b>~${s.t + 5}</b>.</div>
+    <div class="cad-ladder">${ladder}</div>
+    <div class="gl-text" style="font-size:12.5px;color:var(--muted2);margin-top:10px">Subida de +2 cada dos semanas desde tus 156-160, hasta 170 en Z2. 180 es una cifra de élite a ritmo de competición: no es tu objetivo. Apunta la cadencia de cada rodaje en LOG (campo "Cad.") y la gráfica se actualiza sola.</div>`;
+  document.getElementById('gl-sheet').classList.add('open');
+}
 
 // ══════════════════════════════════════════════════════════════ TIMER
 // Con marcas de tiempo: iOS congela la página al bloquear la pantalla, así que contar ticks
@@ -2018,6 +2121,7 @@ function renderTec() {
       <div class="tec-cue-t">${tecCueForWeek(wk)}</div>
       <div class="today-meta">Piénsalo durante los rodajes de la semana. No cuesta ni un minuto más.</div>
     </div>
+    ${cadPillHTML()}
     ${blocksHTML}
     <div class="dz-group">
       ${dz('🫁 Respirar al correr · guía rápida', `<div class="rules">
@@ -2199,7 +2303,7 @@ const GL_ALIAS = new Map();
 GLOSSARY.forEach(g => g.a.forEach(a => GL_ALIAS.set(a.toLowerCase(), g.k)));
 const GL_RE = new RegExp('(?<![\\p{L}\\p{N}])(' + [...GL_ALIAS.keys()].sort((x,y)=>y.length-x.length)
   .map(a=>a.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')).join('|') + ')(?![\\p{L}\\p{N}])', 'giu');
-const GL_SKIP = 'summary,button,.yt-link,.tec-inline,.ls-row,.ck-banner,input,textarea,th,.today-lbl,.today-val,.dz-group-lbl,.hero-title,.wod-clk,.wod-rx,.phase-stat b,.sl,.htag,.coll-lbl,.mov-block-title,.gl,.gl-sheet,.guide-list';
+const GL_SKIP = 'summary,button,.cad-pill,.yt-link,.tec-inline,.ls-row,.ck-banner,input,textarea,th,.today-lbl,.today-val,.dz-group-lbl,.hero-title,.wod-clk,.wod-rx,.phase-stat b,.sl,.htag,.coll-lbl,.mov-block-title,.gl,.gl-sheet,.guide-list';
 
 // Subraya la primera aparición de cada concepto dentro de `root`.
 function linkGlossary(root) {
