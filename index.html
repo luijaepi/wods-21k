@@ -646,7 +646,7 @@ const PHASES = [
       {wk:'Sem 1-2', ws:1, we:2, lun:'30 min', mie:'30 min', vie:'35 → 40 min', nota:'Arranque. Hoy hiciste 33 min continuos a 8\'49"/km con FC 144: ese es tu techo actual, así que la tirada solo sube 5 min por semana.'},
       {wk:'Sem 3', ws:3, we:3, lun:'35 min', mie:'30 min + 4 rectas', vie:'45 min', nota:'Aparecen las rectas del miércoles: 4×20" alegres pero relajadas al final del rodaje. Técnica y cadencia, no intensidad.'},
       {wk:'Sem 4 · Descarga', ws:4, we:4, lun:'30 min', mie:'25 min + 4 rectas', vie:'35 min', nota:'Primera descarga (3 semanas de carga, 1 de alivio). Es donde el cuerpo asimila — no la saltes aunque estés bien. 📍 Lunes 7 dic: Check Z2 #1.'},
-      {wk:'Sem 5', ws:5, we:5, lun:'35 min', mie:'35 min + 6 rectas', vie:'50 min', nota:'Semana más cargada de la fase: unos 6 km seguidos el viernes. ✅ 18 dic: 6,03 km en 52:50 (8\'45"/km) con sensación normal — objetivo cumplido.'},
+      {wk:'Sem 5', ws:5, we:5, lun:'35 min', mie:'35 min + 6 rectas', vie:'50 min', nota:'Semana más cargada de la fase: unos 6 km seguidos el viernes. ✅ 18 dic: 6,15 km en 52:20 (8\'31"/km), cadencia 163 — volumen cumplido, pero FC media 155 (Z3, techo Z2 145). La de la semana 6, más lenta o con run-walk.'},
       {wk:'Sem 6 · Navidad', ws:6, we:6, lun:'30 min', mie:'30 min', vie:'40 min', nota:'Descarga que coincide con las fiestas. Llegas fresco a la Fase 2. 📍 Lunes 21 dic: Check Z2 #2.'},
     ],
     days:[
@@ -1231,7 +1231,7 @@ function renderLog() {
         <p><b>16 nov 2026:</b> 3,74 km · 33:02 · 8'49"/km · FC 144 · cadencia 156.</p>
         <p>Antes: 28 oct 9'09"/km a FC 151 · 24 ago 7'42"/km a FC 158. Más rápido con 7 pulsaciones menos: el aeróbico responde.</p>
         <p><b>23 nov 2026 · referencia de los checks Z2:</b> 3,30 km · 29:57 · 9'04"/km · FC 143 · cadencia 160 · 0,77 m/latido.</p>
-        <p><b>18 dic 2026 · tirada larga sem 5:</b> 6,03 km · 52:50 · 8'45"/km · sensación normal. Tu carrera más larga hasta hoy: de 33 a 53 min en un mes, al ritmo más rápido del plan.</p>
+        <p><b>18 dic 2026 · tirada larga sem 5 (Apple Watch, 2 tramos por un corte en el km 1):</b> 6,15 km · 52:20 · 8'31"/km · FC 155 · cadencia 163 · 0,76 m/latido · 9 °C, 78 % humedad · esfuerzo 5. Tu carrera más larga hasta hoy, pero con la FC en Z3: la próxima tirada, más lenta.</p>
         <p>📍 Checks Z2: 7 dic · 21 dic · 18 ene → <b>Test 5K 17 feb</b> → tirada clave 26 mar → ensayo general 2 abr.</p>
         <div class="zone-legend" style="padding:8px 0"><span class="zone-chip">Z1 &lt;134</span><span class="zone-chip">Z2 134-145</span><span class="zone-chip">Z3 146-156</span><span class="zone-chip">Z4 157-166</span><span class="zone-chip">Z5 167+</span></div></div>`)}
     </div>
@@ -1770,6 +1770,7 @@ const CAD_SEED = [
   { date:'2026-11-16', cad:156, txt:'3,74 km · 8\'49" · FC 144' },
   { date:'2026-11-23', cad:160, txt:'3,30 km · 9\'04" · FC 143' },
   { date:'2026-12-01', cad:159, txt:'4,52 km · 8\'47" · FC 146' },
+  { date:'2026-12-18', cad:163, txt:'6,15 km · 8\'31" · FC 155' },
 ];
 const CAD_STEPS = [ [1,160], [3,162], [5,164], [7,166], [9,168], [11,170] ];
 function cadTarget(wk) { let t = CAD_STEPS[0][1]; CAD_STEPS.forEach(([w, c]) => { if (wk >= w) t = c; }); return t; }
